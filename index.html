@@ -5,10 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Егор и София</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -22,7 +18,7 @@
       height: 100%;
       background: #06060b;
       color: #ffffff;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
     }
 
@@ -30,6 +26,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .app-frame {
@@ -88,7 +96,6 @@
         linear-gradient(160deg, #071326 0%, #0a0918 100%);
     }
 
-    /* Slide 4: deep emerald-to-navy gradient */
     .bg-slide-4 {
       background:
         radial-gradient(circle at 50% 14%, rgba(36, 86, 65, 0.78) 0%, transparent 50%),
@@ -114,6 +121,68 @@
         linear-gradient(165deg, #451a03 0%, #140b0e 48%, #3b081b 100%);
     }
 
+    /* Top bar */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 8px;
+      pointer-events: none;
+    }
+
+    .progress-bars {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .progress-track {
+      height: 4px;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .mute-btn {
+      pointer-events: auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.16s ease;
+    }
+
+    .mute-btn:active {
+      transform: scale(0.9);
+    }
+
+    .mute-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Slides */
     .slides-stage {
       flex: 1;
       position: relative;
@@ -148,37 +217,28 @@
       transform: scale(1);
     }
 
-    .color-veil {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.8s ease-in-out;
-      z-index: 0;
+    .slide-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      margin: auto 0;
     }
 
-    .color-veil.idle-glow {
-      opacity: 1;
-      background: linear-gradient(135deg, #4f46e5, #be185d, #0284c7, #d97706, #059669);
-      background-size: 320% 320%;
-      animation: smoothPaletteDrift 14s ease-in-out infinite;
+    .slide.active .anim-up {
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .color-veil.step-layer {
-      opacity: 0;
-      transition: opacity 0.9s ease-in-out;
-    }
-
-    .color-veil.step-layer.visible {
-      opacity: 1;
-    }
-
-    @keyframes smoothPaletteDrift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
+    /* Glass & buttons */
     .glass {
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(18px);
@@ -192,10 +252,9 @@
       backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
       border: 1px solid rgba(255, 255, 255, 0.34);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        0 12px 30px rgba(0, 0, 0, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 12px 30px rgba(0, 0, 0, 0.32);
       color: #ffffff;
+      border-radius: 999px;
       transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
     }
 
@@ -213,271 +272,234 @@
       pointer-events: none;
     }
 
+    .primary-pill-btn {
+      margin-top: 32px;
+      padding: 14px 48px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease;
+    }
+
+    .primary-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Slide 1 */
+    .hero-badge {
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.95);
+      border-color: rgba(255, 255, 255, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .hero-icon-box {
+      width: 144px;
+      height: 144px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-color: rgba(255, 255, 255, 0.25);
+      margin-bottom: 28px;
+      font-size: 62px;
+      user-select: none;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      margin: 8px 0 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-hint {
+      margin: 6px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Common headings */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .slide-subtitle {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Slide 2: Timer */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      margin-top: 24px;
+    }
+
+    .timer-card {
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .timer-value {
+      font-size: 38px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+
+    .timer-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .timer-callout-row {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-right: 44px;
+      margin-top: -4px;
+    }
+
     .seconds-callout-pill {
       background: rgba(255, 255, 255, 0.92);
       border: 1.5px solid rgba(255, 255, 255, 0.98);
       color: #000000;
-    }
-
-    .slide.active .anim-up {
-      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .delay-1 { animation-delay: 0.08s; }
-    .delay-2 { animation-delay: 0.16s; }
-    .delay-3 { animation-delay: 0.24s; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ==================== SLIDE 4: IOS INCOMING CALL & STATS ==================== */
-    .ios-call-shell {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 100%;
-      width: 100%;
-      padding: 12px 4px 12px;
-    }
-
-    .ios-avatar-ring {
-      width: 104px;
-      height: 104px;
       border-radius: 999px;
-      background: rgba(56, 76, 65, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
+      padding: 6px 14px;
+      font-size: 11px;
       font-weight: 700;
-      color: #ffffff;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
-      animation: callAvatarPulse 2.6s ease-in-out infinite;
-    }
-
-    @keyframes callAvatarPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-
-    .ios-action-btn {
-      width: 58px;
-      height: 58px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      transition: transform 0.16s ease, background 0.2s ease;
-    }
-
-    .ios-action-btn:active {
-      transform: scale(0.92);
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .slide-to-answer-track {
-      position: relative;
-      width: 100%;
-      height: 76px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.1) 52%, rgba(255, 255, 255, 0.18) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 6px;
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-
-    .slide-to-answer-fill {
-      display: none;
-    }
-
-    .slide-to-answer-label {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-left: 72px;
-      padding-right: 18px;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .slide-to-answer-text {
-      position: relative;
-      display: inline-block;
-      font-size: 17px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
+      font-style: italic;
       white-space: nowrap;
-      overflow: hidden;
-      background: linear-gradient(
-        110deg,
-        rgba(255, 255, 255, 0.56) 0%,
-        rgba(255, 255, 255, 0.56) 38%,
-        rgba(255, 255, 255, 1) 50%,
-        rgba(255, 255, 255, 0.56) 62%,
-        rgba(255, 255, 255, 0.56) 100%
-      );
-      background-size: 240% 100%;
-      background-position: 100% 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: rgba(255, 255, 255, 0.88);
-      animation: iosSlideShimmer 3.6s ease-in-out infinite;
-      will-change: background-position;
     }
 
-    @keyframes iosSlideShimmer {
-      0% { background-position: 120% 0; }
-      55% { background-position: -20% 0; }
-      100% { background-position: -20% 0; }
+    .timer-callout-arrow {
+      width: 32px;
+      height: 28px;
+      color: rgba(251, 207, 232, 0.9);
+      flex-shrink: 0;
     }
 
-    .slide-to-answer-thumb {
-      position: relative;
-      z-index: 2;
-      width: 64px;
-      height: 64px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #22c55e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      cursor: grab;
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-    }
-
-    .slide-to-answer-thumb:active {
-      cursor: grabbing;
-    }
-
-    .call-toast {
-      position: absolute;
-      left: 50%;
-      top: 4px;
-      transform: translate3d(-50%, -12px, 0);
-      z-index: 30;
-      width: max-content;
-      max-width: calc(100% - 24px);
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(24, 34, 31, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-
-    .call-toast.show {
-      opacity: 1;
-      transform: translate3d(-50%, 0, 0);
-    }
-
-    .call-view-panel {
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-
-    .call-view-panel.is-fading-out {
-      opacity: 0;
-      transform: translate3d(0, -10px, 0);
-      pointer-events: none;
-    }
-
-    .call-stat-reveal {
-      opacity: 0;
-      transform: translate3d(0, 14px, 0);
-      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-
-    .call-stat-reveal.visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .call-emerald-card {
-      background: linear-gradient(180deg, rgba(40, 56, 51, 0.72) 0%, rgba(28, 40, 38, 0.84) 100%);
-      border: 1px solid rgba(110, 231, 183, 0.26);
-      box-shadow: 0 0 38px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .call-breakdown-card {
-      background: rgba(34, 45, 47, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    /* 3D Flip Cards (Slide 5) */
-    .flip-card {
-      perspective: 1000px;
-      height: 120px;
-      cursor: pointer;
-    }
-
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-
-    .flip-card.flipped .flip-card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .flip-front,
-    .flip-back {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+    .anniv-card {
+      border-radius: 18px;
       padding: 16px;
+      width: 100%;
+      margin-top: 12px;
+      border-color: rgba(103, 232, 249, 0.25);
     }
 
-    .flip-back {
-      transform: rotateY(180deg);
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.45), rgba(107, 33, 168, 0.48));
-      border: 1px solid rgba(255, 255, 255, 0.28);
+    .anniv-date {
+      font-size: 14px;
+      font-weight: 700;
     }
 
-    /* Calendar (Slide 3) */
+    .anniv-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 12px 0;
+    }
+
+    .anniv-text {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Slide 3: Calendar */
+    .cal-months {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin: 16px 0 12px;
+    }
+
     .cal-month-btn {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cal-month-btn:active {
+      transform: scale(0.95);
     }
 
     .cal-month-btn.active {
       background: rgba(255, 255, 255, 0.22);
       border-color: rgba(255, 255, 255, 0.42);
       color: #ffffff;
+    }
+
+    .cal-panel {
+      border-radius: 24px;
+      padding: 14px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .cal-weekdays,
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cal-weekdays {
+      margin-bottom: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.5);
     }
 
     .cal-day-btn {
@@ -520,6 +542,685 @@
       background: #8b5cf6;
     }
 
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .cal-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #8b5cf6;
+    }
+
+    .legend-square {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: rgba(124, 58, 237, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* Full-screen Lightbox Overlay (Slide 3) */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .lightbox-close-btn {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      right: calc(16px + env(safe-area-inset-right));
+      z-index: 1002;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .lightbox-close-btn:active {
+      transform: scale(0.9);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lightbox-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      max-width: 300px;
+      width: 100%;
+    }
+
+    /* Slide 4: iOS Incoming Call & Stats */
+    .ios-call-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+      width: 100%;
+      padding: 12px 4px;
+      margin: auto 0;
+    }
+
+    .call-toast {
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      transform: translate3d(-50%, -12px, 0);
+      z-index: 30;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(24, 34, 31, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .call-toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .call-view-panel {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .call-view-panel.incoming {
+      justify-content: space-between;
+      flex: 1;
+      min-height: 490px;
+    }
+
+    .call-view-panel.stats {
+      align-items: center;
+      text-align: center;
+      padding: 8px 0;
+      gap: 16px;
+    }
+
+    .call-view-panel.is-fading-out {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+      pointer-events: none;
+    }
+
+    .call-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .call-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 20px;
+    }
+
+    .ios-avatar-ring {
+      width: 104px;
+      height: 104px;
+      border-radius: 999px;
+      background: rgba(56, 76, 65, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+      margin-bottom: 20px;
+      animation: callAvatarPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes callAvatarPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .caller-name {
+      margin: 0;
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      word-break: break-all;
+    }
+
+    .caller-label {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .call-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 72px;
+    }
+
+    .call-quick-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+
+    .call-action-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .ios-action-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .ios-action-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .slide-to-answer-track {
+      position: relative;
+      width: 100%;
+      height: 76px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.1) 52%, rgba(255, 255, 255, 0.18) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .slide-to-answer-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 72px;
+      padding-right: 18px;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .slide-to-answer-text {
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.56) 38%,
+        rgba(255, 255, 255, 1) 50%,
+        rgba(255, 255, 255, 0.56) 62%,
+        rgba(255, 255, 255, 0.56) 100%
+      );
+      background-size: 240% 100%;
+      background-position: 120% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      animation: iosSlideShimmer 3.6s ease-in-out infinite;
+      will-change: background-position;
+    }
+
+    @keyframes iosSlideShimmer {
+      0% { background-position: 120% 0; }
+      55% { background-position: -20% 0; }
+      100% { background-position: -20% 0; }
+    }
+
+    .slide-to-answer-thumb {
+      position: relative;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      cursor: grab;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    .slide-to-answer-thumb:active {
+      cursor: grabbing;
+    }
+
+    .call-stat-reveal {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .call-stat-reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .call-emerald-card {
+      background: linear-gradient(180deg, rgba(40, 56, 51, 0.72) 0%, rgba(28, 40, 38, 0.84) 100%);
+      border: 1px solid rgba(110, 231, 183, 0.26);
+      box-shadow: 0 0 38px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 24px 20px;
+      width: 100%;
+    }
+
+    .stat-minutes {
+      font-size: 42px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .stat-pill {
+      margin-top: 16px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.75);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+
+    .call-breakdown-card {
+      background: rgba(34, 45, 47, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    .breakdown-row + .breakdown-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .breakdown-label {
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 500;
+    }
+
+    .breakdown-value {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .call-since-pill {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .replay-btn {
+      margin-top: 12px;
+      padding: 9px 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Slide 5: 3D Flip Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      margin-top: 24px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 120px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.45), rgba(107, 33, 168, 0.48));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .flip-num {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .flip-tap {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .flip-text {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* Slide 6: Color of the Year */
+    .color-veil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      z-index: 0;
+    }
+
+    .color-veil.idle-glow {
+      opacity: 1;
+      background: linear-gradient(135deg, #4f46e5, #be185d, #0284c7, #d97706, #059669);
+      background-size: 320% 320%;
+      animation: smoothPaletteDrift 14s ease-in-out infinite;
+    }
+
+    .color-veil.step-layer {
+      opacity: 0;
+      transition: opacity 0.9s ease-in-out;
+    }
+
+    .color-veil.step-layer.visible {
+      opacity: 1;
+    }
+
+    @keyframes smoothPaletteDrift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .color-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    .color-spin-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      min-height: 28px;
+      margin: 24px 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .reveal-color-btn {
+      padding: 18px 54px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .color-result-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .color-result-name {
+      margin: 0 0 20px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #d1fae5;
+    }
+
+    .color-photo-placeholder {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 4 / 5;
+      border-radius: 24px;
+      border-color: rgba(167, 243, 208, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Slide 7: Finale */
+    .finale-card {
+      border-radius: 24px;
+      padding: 24px;
+      width: 100%;
+      margin-top: 24px;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .finale-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .finale-sign {
+      margin: 16px 0 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fcd34d;
+    }
+
+    .surprise-btn {
+      margin-top: 28px;
+      padding: 16px 36px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* Persistent Nav Bar */
+    #navBar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    #slideCounter {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.75);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Surprise Modal */
+    .surprise-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .surprise-modal-card {
+      border-radius: 26px;
+      padding: 28px;
+      width: 100%;
+      max-width: 330px;
+      text-align: center;
+      background: rgba(24, 22, 20, 0.95);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .surprise-close-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 0.16s ease;
+    }
+
+    .surprise-close-btn:active {
+      transform: scale(0.96);
+    }
+
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -548,16 +1249,16 @@
       <div class="bg-layer-plane bg-slide-7" data-bg="6"></div>
     </div>
 
-    <!-- Top bar: 7 progress segments + mute button -->
-    <div class="absolute top-0 left-0 right-0 z-30 px-4 pb-2 pointer-events-none" style="padding-top: calc(12px + env(safe-area-inset-top));">
-      <div class="flex gap-1.5 w-full" id="progressBars"></div>
-      <div class="flex items-center justify-end mt-3">
-        <button id="muteBtn" type="button" class="pointer-events-auto z-40 glass rounded-full w-9 h-9 flex items-center justify-center text-white active:scale-90 transition" aria-label="Переключить звук">
-          <svg id="iconSoundOn" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- Top progress bar & audio toggle -->
+    <div class="top-bar">
+      <div class="progress-bars" id="progressBars"></div>
+      <div class="top-actions">
+        <button id="muteBtn" type="button" class="mute-btn glass" aria-label="Переключить звук">
+          <svg id="iconSoundOn" class="hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
           </svg>
-          <svg id="iconSoundOff" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="iconSoundOff" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6" />
           </svg>
@@ -569,124 +1270,77 @@
     <div class="slides-stage">
       <!-- Slide 1: Intro -->
       <section class="slide active" data-slide="0">
-        <div class="flex flex-col items-center text-center my-auto">
-          <div class="anim-up glass rounded-full px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-white/95 border border-white/25 mb-6">
-            С НОВЫМ 2027 ГОДОМ 🎄
-          </div>
-
-          <div class="anim-up delay-1 glass w-36 h-36 rounded-3xl flex items-center justify-center border border-white/25 mb-7">
-            <span class="text-6xl select-none" role="img" aria-label="Сердце в огне">❤️‍🔥</span>
-          </div>
-
-          <h1 class="anim-up delay-2 text-4xl font-black tracking-tight text-white">
-            Егор и София
-          </h1>
-          <p class="anim-up delay-2 text-base font-semibold text-white/90 mt-2">
-            Итоги нашего 2026 года ✨
-          </p>
-          <p class="anim-up delay-3 text-xs font-medium text-white/60 mt-1.5">
-            Включай звук — так атмосфернее
-          </p>
-
-          <button id="startBtn" type="button" class="anim-up delay-3 mt-8 px-12 py-3.5 rounded-full bg-white text-black font-extrabold text-base shadow-xl active:scale-95 transition">
-            Открыть
-          </button>
+        <div class="slide-center">
+          <div class="anim-up glass hero-badge">С НОВЫМ 2027 ГОДОМ 🎄</div>
+          <div class="anim-up delay-1 glass hero-icon-box" role="img" aria-label="Сердце в огне">❤️‍🔥</div>
+          <h1 class="anim-up delay-2 hero-title">Егор и София</h1>
+          <p class="anim-up delay-2 hero-subtitle">Итоги нашего 2026 года ✨</p>
+          <p class="anim-up delay-3 hero-hint">Включай звук — так атмосфернее</p>
+          <button id="startBtn" type="button" class="anim-up delay-3 primary-pill-btn">Открыть</button>
         </div>
       </section>
 
       <!-- Slide 2: Live Timer -->
       <section class="slide" data-slide="1">
-        <div class="flex flex-col items-center text-center w-full my-auto">
-          <span class="anim-up text-xs font-bold uppercase tracking-widest text-cyan-300 mb-2">
-            Счётчик в реальном времени
-          </span>
-          <h2 class="anim-up delay-1 text-3xl font-black tracking-tight leading-tight">
-            Мы вместе уже
-          </h2>
+        <div class="slide-center">
+          <span class="anim-up eyebrow" style="color: #67e8f9;">Счётчик в реальном времени</span>
+          <h2 class="anim-up delay-1 slide-title">Мы вместе уже</h2>
 
-          <div class="anim-up delay-2 grid grid-cols-2 gap-3 w-full mt-6">
-            <div class="glass rounded-3xl p-4 flex flex-col items-center">
-              <span id="timerDays" class="text-4xl font-black tabular-nums text-white">0</span>
-              <span id="timerDaysLabel" class="text-xs font-semibold text-white/65 mt-1 uppercase tracking-wider">Дней</span>
+          <div class="anim-up delay-2 timer-grid">
+            <div class="glass timer-card">
+              <span id="timerDays" class="timer-value">0</span>
+              <span id="timerDaysLabel" class="timer-label">Дней</span>
             </div>
-            <div class="glass rounded-3xl p-4 flex flex-col items-center">
-              <span id="timerHours" class="text-4xl font-black tabular-nums text-white">00</span>
-              <span class="text-xs font-semibold text-white/65 mt-1 uppercase tracking-wider">Часов</span>
+            <div class="glass timer-card">
+              <span id="timerHours" class="timer-value">00</span>
+              <span class="timer-label">Часов</span>
             </div>
-            <div class="glass rounded-3xl p-4 flex flex-col items-center">
-              <span id="timerMinutes" class="text-4xl font-black tabular-nums text-white">00</span>
-              <span class="text-xs font-semibold text-white/65 mt-1 uppercase tracking-wider">Минут</span>
+            <div class="glass timer-card">
+              <span id="timerMinutes" class="timer-value">00</span>
+              <span class="timer-label">Минут</span>
             </div>
-            <div class="glass rounded-3xl p-4 flex flex-col items-center">
-              <span id="timerSeconds" class="text-4xl font-black tabular-nums text-white">00</span>
-              <span class="text-xs font-semibold text-white/65 mt-1 uppercase tracking-wider">Секунд</span>
+            <div class="glass timer-card">
+              <span id="timerSeconds" class="timer-value">00</span>
+              <span class="timer-label">Секунд</span>
             </div>
-            <div class="col-span-2 flex items-center justify-end gap-2 pr-12 -mt-1">
-              <div class="seconds-callout-pill rounded-full px-3.5 py-1.5 text-[11px] font-bold italic tracking-tight whitespace-nowrap">
-                Я ценю каждую секунду
-              </div>
-              <svg class="w-8 h-7 text-pink-200/90 shrink-0" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+            <div class="timer-callout-row">
+              <div class="seconds-callout-pill">Я ценю каждую секунду</div>
+              <svg class="timer-callout-arrow" viewBox="0 0 44 36" fill="none" aria-hidden="true">
                 <path d="M5 29C17 31 28 24 31 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
                 <path d="M23 13L31 6L38 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
           </div>
 
-          <div class="anim-up delay-3 glass rounded-2xl p-4 w-full mt-3 border border-cyan-300/25">
-            <div class="text-sm font-bold text-white mt-0.5">24 октября 2026</div>
-            <div class="h-px bg-white/10 my-3"></div>
-            <div id="nextAnniversaryText" class="text-sm font-semibold text-white">
-              Считаем дни до следующей даты...
-            </div>
+          <div class="anim-up delay-3 glass anniv-card">
+            <div class="anniv-date">24 октября 2026</div>
+            <div class="anniv-divider"></div>
+            <div id="nextAnniversaryText" class="anniv-text">Считаем дни до следующей даты...</div>
           </div>
         </div>
       </section>
 
-      <!-- Slide 3: Interactive Calendar -->
+      <!-- Slide 3: Interactive Photo Calendar -->
       <section class="slide" data-slide="2">
-        <div class="flex flex-col items-center text-center w-full my-auto">
-          <span class="anim-up text-xs font-bold uppercase tracking-widest text-indigo-300 mb-1">
-            Интерактив
-          </span>
-          <h2 class="anim-up delay-1 text-3xl font-black tracking-tight">
-            Наш календарь
-          </h2>
-          <p class="anim-up delay-2 text-xs text-white/65 mt-1 mb-4">
-            Выбери день, чтобы открыть фото и воспоминание
-          </p>
+        <div class="slide-center">
+          <span class="anim-up eyebrow" style="color: #a5b4fc;">Интерактив</span>
+          <h2 class="anim-up delay-1 slide-title">Наш календарь</h2>
+          <p class="anim-up delay-2 slide-subtitle">Выбери день, чтобы открыть фото</p>
 
-          <div class="anim-up delay-2 flex items-center justify-center gap-2 w-full mb-3">
-            <button type="button" class="cal-month-btn active rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-95" data-month="9">
-              Окт 2026
-            </button>
-            <button type="button" class="cal-month-btn rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-95" data-month="10">
-              Ноя 2026
-            </button>
-            <button type="button" class="cal-month-btn rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-95" data-month="11">
-              Дек 2026
-            </button>
+          <div class="anim-up delay-2 cal-months">
+            <button type="button" class="cal-month-btn active" data-month="9">Окт 2026</button>
+            <button type="button" class="cal-month-btn" data-month="10">Ноя 2026</button>
+            <button type="button" class="cal-month-btn" data-month="11">Дек 2026</button>
           </div>
 
-          <div class="anim-up delay-3 rounded-3xl p-3.5 w-full bg-white/10 backdrop-blur-md border border-white/15">
-            <div class="grid grid-cols-7 gap-1.5 mb-2 text-[10px] font-bold uppercase tracking-wider text-white/50">
-              <div>Пн</div>
-              <div>Вт</div>
-              <div>Ср</div>
-              <div>Чт</div>
-              <div>Пт</div>
-              <div>Сб</div>
-              <div>Вс</div>
+          <div class="anim-up delay-3 cal-panel">
+            <div class="cal-weekdays">
+              <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
             </div>
-            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
-            <div class="flex items-center justify-center gap-3 mt-3 pt-2.5 border-t border-white/10 text-[10px] text-white/65">
-              <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#8b5cf6]"></span>
-                Есть фото
-              </span>
-              <span class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-sm bg-[#7c3aed]/75 border border-white/60"></span>
-                24-е число
-              </span>
+            <div id="calendarGrid" class="cal-grid"></div>
+            <div class="cal-legend">
+              <span class="cal-legend-item"><span class="legend-dot"></span>Есть фото</span>
+              <span class="cal-legend-item"><span class="legend-square"></span>24-е число</span>
             </div>
           </div>
         </div>
@@ -694,53 +1348,48 @@
 
       <!-- Slide 4: iOS Incoming Call & Call Stats -->
       <section class="slide" data-slide="3">
-        <div class="ios-call-shell relative w-full my-auto">
+        <div class="ios-call-shell">
           <div id="callToast" class="call-toast" role="status" aria-live="polite">
             Напоминание - я тебя люблю!
           </div>
 
           <!-- Incoming Call View -->
-          <div id="incomingCallView" class="call-view-panel flex flex-col justify-between flex-1 min-h-[490px]">
-            <div class="flex flex-col items-center text-center pt-3">
-              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/65 mb-5">
-                входящий вызов
-              </span>
-              <div class="ios-avatar-ring mb-5">E</div>
-              <h2 class="text-[31px] font-extrabold tracking-tight text-white leading-tight break-all">
-                Eгоооооооооr
-              </h2>
-              <p class="text-sm text-white/65 mt-1.5">мобильный</p>
+          <div id="incomingCallView" class="call-view-panel incoming">
+            <div class="call-header">
+              <span class="call-kicker">входящий вызов</span>
+              <div class="ios-avatar-ring">E</div>
+              <h2 class="caller-name">Eгоооооооооr</h2>
+              <p class="caller-label">мобильный</p>
             </div>
 
-            <div class="flex flex-col items-center w-full mt-auto pt-20">
-              <div class="flex items-center justify-center gap-12 mb-11">
-                <button id="remindMeBtn" type="button" class="flex flex-col items-center gap-2">
+            <div class="call-controls">
+              <div class="call-quick-actions">
+                <button id="remindMeBtn" type="button" class="call-action-wrap">
                   <span class="ios-action-btn" aria-hidden="true">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <circle cx="12" cy="13" r="8" />
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 1.5M5 3L2 6M22 6l-3-3" />
                     </svg>
                   </span>
-                  <span class="text-xs font-medium text-white/85">Remind Me</span>
+                  <span>Remind Me</span>
                 </button>
 
-                <button id="messageBtn" type="button" class="flex flex-col items-center gap-2">
+                <button id="messageBtn" type="button" class="call-action-wrap">
                   <span class="ios-action-btn" aria-hidden="true">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.07 2.76 5.51-.18 1.48-.82 2.86-1.85 3.93a.5.5 0 00.46.84c2.12-.29 4.09-1.08 5.65-2.16.95.24 1.95.38 2.98.38 5.52 0 10-3.58 10-8s-4.48-8-10-8z" />
                     </svg>
                   </span>
-                  <span class="text-xs font-medium text-white/85">Message</span>
+                  <span>Message</span>
                 </button>
               </div>
 
               <div id="slideToAnswerTrack" class="slide-to-answer-track" role="slider" aria-label="slide to answer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div id="slideToAnswerFill" class="slide-to-answer-fill"></div>
                 <div id="slideToAnswerLabel" class="slide-to-answer-label">
                   <span class="slide-to-answer-text">slide to answer</span>
                 </div>
                 <div id="slideToAnswerThumb" class="slide-to-answer-thumb">
-                  <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.24 1.01l-2.2 2.2z" />
                   </svg>
                 </div>
@@ -749,41 +1398,31 @@
           </div>
 
           <!-- Call Stats View -->
-          <div id="callStatsView" class="call-view-panel hidden flex-col items-center text-center w-full py-2 space-y-4">
-            <div class="call-stat-reveal flex flex-col items-center" data-call-step="0">
-              <span class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-emerald-300">
-                РАЗГОВАРИВАЛИ ДАЖЕ КОГДА НЕ РЯДОМ
-              </span>
-              <h2 class="text-[30px] font-black tracking-tight text-white mt-1.5 leading-tight">
-                Мы проговорили
-              </h2>
+          <div id="callStatsView" class="call-view-panel stats hidden">
+            <div class="call-stat-reveal" data-call-step="0">
+              <span class="eyebrow" style="color: #6ee7b7;">РАЗГОВАРИВАЛИ ДАЖЕ КОГДА НЕ РЯДОМ</span>
+              <h2 class="slide-title">Мы проговорили</h2>
             </div>
 
-            <div class="call-stat-reveal call-emerald-card rounded-[28px] px-5 py-6 w-full flex flex-col items-center" data-call-step="1">
-              <div id="statMinutes" class="text-[42px] font-black tabular-nums text-white leading-none">0 мин</div>
-              <div class="mt-4 px-4 py-1.5 rounded-full bg-emerald-950/75 border border-emerald-400/35 text-xs font-bold text-emerald-200">
-                это больше 35-ти часов!)
-              </div>
+            <div class="call-stat-reveal call-emerald-card" data-call-step="1">
+              <div id="statMinutes" class="stat-minutes">0 мин</div>
+              <div class="stat-pill">это больше 35-ти часов!)</div>
             </div>
 
-            <div class="call-stat-reveal call-breakdown-card rounded-[22px] w-full divide-y divide-white/10 text-sm" data-call-step="2">
-              <div class="flex items-center justify-between px-4 py-3.5">
-                <span class="text-white/75 font-medium">По телефону</span>
-                <span class="text-white font-bold tabular-nums">649 мин 34 сек</span>
+            <div class="call-stat-reveal call-breakdown-card" data-call-step="2">
+              <div class="breakdown-row">
+                <span class="breakdown-label">По телефону</span>
+                <span class="breakdown-value">649 мин 34 сек</span>
               </div>
-              <div class="flex items-center justify-between px-4 py-3.5">
-                <span class="text-white/75 font-medium">По телеграму</span>
-                <span class="text-white font-bold tabular-nums">1460 мин 30 сек</span>
+              <div class="breakdown-row">
+                <span class="breakdown-label">По телеграму</span>
+                <span class="breakdown-value">1460 мин 30 сек</span>
               </div>
             </div>
 
-            <div class="call-stat-reveal flex flex-col items-center gap-3 pt-1" data-call-step="3">
-              <div class="px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/80">
-                Данные с 24.10.2026
-              </div>
-              <button id="replayCallBtn" type="button" class="liquid-glass-btn rounded-full px-5 py-2 text-xs font-bold">
-                Показать звонок ещё раз
-              </button>
+            <div class="call-stat-reveal" data-call-step="3">
+              <div class="call-since-pill">Данные с 24.10.2026</div>
+              <button id="replayCallBtn" type="button" class="liquid-glass-btn replay-btn">Показать звонок ещё раз</button>
             </div>
           </div>
         </div>
@@ -791,26 +1430,20 @@
 
       <!-- Slide 5: 3D Flip Cards -->
       <section class="slide" data-slide="4">
-        <div class="flex flex-col items-center text-center w-full my-auto">
-          <span class="anim-up text-xs font-bold uppercase tracking-widest text-rose-200 mb-2">
-            Интерактив
-          </span>
-          <h2 class="anim-up delay-1 text-3xl font-black tracking-tight">
-            Почему ты лучшая
-          </h2>
-          <p class="anim-up delay-2 text-xs text-white/65 mt-1.5 mb-6">
-            Нажми на каждую карточку, чтобы перевернуть
-          </p>
+        <div class="slide-center">
+          <span class="anim-up eyebrow" style="color: #fecdd3;">Интерактив</span>
+          <h2 class="anim-up delay-1 slide-title">Почему ты лучшая</h2>
+          <p class="anim-up delay-2 slide-subtitle">Нажми на каждую карточку, чтобы перевернуть</p>
 
-          <div class="anim-up delay-3 grid grid-cols-2 gap-3 w-full">
+          <div class="anim-up delay-3 flip-grid">
             <div class="flip-card" data-flip>
               <div class="flip-card-inner">
                 <div class="flip-front glass">
-                  <span class="text-2xl font-black mb-1">01</span>
-                  <span class="text-[11px] uppercase tracking-wider text-white/60">Тапни</span>
+                  <span class="flip-num">01</span>
+                  <span class="flip-tap">Тапни</span>
                 </div>
                 <div class="flip-back">
-                  <span class="text-xs font-bold leading-snug">За твою поддержку и помощь</span>
+                  <span class="flip-text">За твою поддержку и помощь</span>
                 </div>
               </div>
             </div>
@@ -818,11 +1451,11 @@
             <div class="flip-card" data-flip>
               <div class="flip-card-inner">
                 <div class="flip-front glass">
-                  <span class="text-2xl font-black mb-1">02</span>
-                  <span class="text-[11px] uppercase tracking-wider text-white/60">Тапни</span>
+                  <span class="flip-num">02</span>
+                  <span class="flip-tap">Тапни</span>
                 </div>
                 <div class="flip-back">
-                  <span class="text-xs font-bold leading-snug">За наш уют и смех без повода</span>
+                  <span class="flip-text">За наш уют и смех без повода</span>
                 </div>
               </div>
             </div>
@@ -830,11 +1463,11 @@
             <div class="flip-card" data-flip>
               <div class="flip-card-inner">
                 <div class="flip-front glass">
-                  <span class="text-2xl font-black mb-1">03</span>
-                  <span class="text-[11px] uppercase tracking-wider text-white/60">Тапни</span>
+                  <span class="flip-num">03</span>
+                  <span class="flip-tap">Тапни</span>
                 </div>
                 <div class="flip-back">
-                  <span class="text-xs font-bold leading-snug">За то, что ты всегда рядом</span>
+                  <span class="flip-text">За то, что ты всегда рядом</span>
                 </div>
               </div>
             </div>
@@ -842,11 +1475,11 @@
             <div class="flip-card" data-flip>
               <div class="flip-card-inner">
                 <div class="flip-front glass">
-                  <span class="text-2xl font-black mb-1">04</span>
-                  <span class="text-[11px] uppercase tracking-wider text-white/60">Тапни</span>
+                  <span class="flip-num">04</span>
+                  <span class="flip-tap">Тапни</span>
                 </div>
                 <div class="flip-back">
-                  <span class="text-xs font-bold leading-snug">За то, что ты — это ты ❤️</span>
+                  <span class="flip-text">За то, что ты — это ты ❤️</span>
                 </div>
               </div>
             </div>
@@ -860,28 +1493,20 @@
         <div id="colorVeilStepA" class="color-veil step-layer"></div>
         <div id="colorVeilStepB" class="color-veil step-layer"></div>
 
-        <div class="relative z-10 flex flex-col items-center text-center w-full my-auto">
-          <h2 class="anim-up text-4xl font-black tracking-tight text-white">
-            Цвет года
-          </h2>
+        <div class="slide-center color-content">
+          <h2 class="anim-up slide-title" style="font-size: 36px;">Цвет года</h2>
 
-          <div id="colorRevealIntro" class="anim-up delay-1 flex flex-col items-center mt-6">
-            <p id="colorSpinLabel" class="text-base font-semibold text-white/90 min-h-[28px] mb-6 transition-opacity duration-500">
-              Каким он был для нас?
-            </p>
-            <button id="revealColorBtn" type="button" class="liquid-glass-btn px-12 py-4.5 rounded-full font-extrabold text-lg">
-              Узнать
-            </button>
+          <div id="colorRevealIntro" class="anim-up delay-1">
+            <p id="colorSpinLabel" class="color-spin-label">Каким он был для нас?</p>
+            <button id="revealColorBtn" type="button" class="liquid-glass-btn reveal-color-btn">Узнать</button>
           </div>
 
-          <div id="colorRevealResult" class="hidden flex-col items-center w-full mt-3">
-            <p class="text-xl font-extrabold text-emerald-100 mb-5">
-              Зелёный
-            </p>
-            <div class="w-full max-w-[260px] aspect-[4/5] rounded-3xl glass border border-emerald-200/35 flex flex-col items-center justify-center p-5 overflow-hidden">
-              <span class="text-4xl mb-2">🌿</span>
-              <span class="text-xs font-bold uppercase tracking-wider text-white/90">Место для фото</span>
-              <span class="text-[11px] text-white/65 mt-1">Подставим сюда кадр в зелёном вайбе</span>
+          <div id="colorRevealResult" class="color-result-wrap hidden">
+            <p class="color-result-name">Зелёный</p>
+            <div class="glass color-photo-placeholder">
+              <span style="font-size: 38px; margin-bottom: 8px;">🌿</span>
+              <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Место для фото</span>
+              <span style="font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 4px;">Подставим сюда кадр в зелёном вайбе</span>
             </div>
           </div>
         </div>
@@ -889,86 +1514,52 @@
 
       <!-- Slide 7: Finale & Surprise -->
       <section class="slide" data-slide="6">
-        <div class="flex flex-col items-center text-center w-full my-auto">
-          <span class="anim-up text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-2">
-            ФИНАЛ • 2027
-          </span>
-          <h2 class="anim-up delay-1 text-3xl font-black tracking-tight leading-tight text-white mb-6">
-            Спасибо за этот 2026 год
-          </h2>
+        <div class="slide-center">
+          <span class="anim-up eyebrow" style="color: #fcd34d;">ФИНАЛ • 2027</span>
+          <h2 class="anim-up delay-1 slide-title">Спасибо за этот 2026 год</h2>
 
-          <div class="anim-up delay-2 glass rounded-3xl p-6 w-full text-center border border-white/20">
-            <p class="text-[15px] leading-relaxed font-medium text-white/95">
+          <div class="anim-up delay-2 glass finale-card">
+            <p class="finale-text">
               Солнышко, спасибо тебе большое за этот год. Ты сделала его особенным. Ты - моя самая главная причина улыбаться. Я хочу, чтобы следующий год подарил нам еще больше хороших моментов вместе. Я тебя люблю, лап!
             </p>
-            <p class="text-base font-extrabold text-amber-300 mt-4">
-              — Твой Егор 💗
-            </p>
+            <p class="finale-sign">— Твой Егор 💗</p>
           </div>
 
-          <button id="surpriseBtn" type="button" class="anim-up delay-3 liquid-glass-btn mt-7 px-9 py-4 rounded-full font-extrabold text-base">
-            Открыть сюрприз 🎁
-          </button>
+          <button id="surpriseBtn" type="button" class="anim-up delay-3 liquid-glass-btn surprise-btn">Открыть сюрприз 🎁</button>
         </div>
       </section>
     </div>
 
     <!-- Persistent Bottom Navigation (#navBar) -->
-    <nav id="navBar" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); display: none; align-items: center; justify-content: space-between;">
-      <button id="prevBtn" type="button" class="liquid-glass-btn rounded-full px-5 py-2.5 text-sm font-bold">
-        ← Назад
-      </button>
-      <span id="slideCounter" class="text-xs font-bold text-white/75 tabular-nums">1 / 7</span>
-      <button id="nextBtn" type="button" class="liquid-glass-btn rounded-full px-5 py-2.5 text-sm font-bold">
-        Дальше →
-      </button>
+    <nav id="navBar">
+      <button id="prevBtn" type="button" class="liquid-glass-btn nav-btn">← Назад</button>
+      <span id="slideCounter">1 / 7</span>
+      <button id="nextBtn" type="button" class="liquid-glass-btn nav-btn">Дальше →</button>
     </nav>
 
     <!-- Surprise Modal -->
-    <div id="surpriseModal" class="hidden absolute inset-0 z-50 flex items-center justify-center p-5 bg-black/70 backdrop-blur-md">
-      <div id="surpriseModalCard" class="rounded-3xl p-7 w-full max-w-[330px] text-center bg-[#181614]/95 border border-amber-300/35 shadow-2xl">
-        <div class="text-5xl mb-5 select-none" aria-hidden="true">🎄 🎁</div>
-        <h3 class="text-2xl font-black tracking-tight leading-snug text-white mb-3">
+    <div id="surpriseModal" class="surprise-modal hidden">
+      <div id="surpriseModalCard" class="surprise-modal-card">
+        <div style="font-size: 46px; margin-bottom: 18px; user-select: none;" aria-hidden="true">🎄 🎁</div>
+        <h3 style="margin: 0 0 12px; font-size: 24px; font-weight: 900; line-height: 1.2;">
           С Новым 2027 годом, любимая!
         </h3>
-        <p class="text-sm font-medium text-white/75 leading-relaxed mb-7">
+        <p style="margin: 0 0 26px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75); line-height: 1.55;">
           Теперь открывай свою коробку с подарками 💗
         </p>
-        <button id="closeSurpriseBtn" type="button" class="w-full py-3.5 rounded-full bg-white text-black font-extrabold text-sm shadow-lg active:scale-95 transition">
-          Закрыть и обняться
-        </button>
+        <button id="closeSurpriseBtn" type="button" class="surprise-close-btn">Закрыть и обняться</button>
       </div>
     </div>
+  </div>
 
-    <!-- Calendar Modal -->
-    <div id="calendarModal" class="hidden absolute inset-0 z-50 flex items-center justify-center p-5 bg-black/70 backdrop-blur-md">
-      <div id="calendarModalCard" class="glass rounded-3xl p-4 w-full max-w-[330px] text-center border border-white/25 shadow-2xl">
-        <div class="flex items-center justify-between mb-3 px-1">
-          <span id="calModalDate" class="text-sm font-black text-white">24 октября 2026</span>
-          <button id="calModalCloseIcon" type="button" class="w-7 h-7 rounded-full bg-white/15 text-white text-sm font-bold flex items-center justify-center active:scale-90 transition" aria-label="Закрыть">
-            ✕
-          </button>
-        </div>
-
-        <div class="relative w-full h-56 rounded-2xl overflow-hidden bg-white/5 border border-white/15 flex items-center justify-center">
-          <img id="calModalImg" src="" alt="Фото дня" class="w-full h-full object-cover hidden" />
-          <div id="calModalFallback" class="flex flex-col items-center justify-center p-4 text-center">
-            <span class="text-3xl mb-2">📷</span>
-            <span id="calModalFallbackTitle" class="text-xs font-bold text-white/90">Фото за этот день</span>
-            <span id="calModalFallbackHint" class="text-[11px] text-white/55 mt-1 leading-snug">
-              Добавь файл в photos/2026-10-21.jpg
-            </span>
-          </div>
-        </div>
-
-        <p id="calModalCaption" class="text-xs font-medium text-white/85 mt-3 leading-relaxed">
-          Наше маленькое воспоминание этого дня ✨
-        </p>
-
-        <button id="calModalCloseBtn" type="button" class="liquid-glass-btn mt-4 w-full py-2.5 rounded-full font-extrabold text-xs">
-          Закрыть
-        </button>
-      </div>
+  <!-- Full-screen Photo Lightbox (Slide 3, NO captions) -->
+  <div id="photoLightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <button id="lightboxCloseBtn" type="button" class="lightbox-close-btn" aria-label="Закрыть">✕</button>
+    <img id="lightboxImg" class="lightbox-img hidden" src="" alt="" />
+    <div id="lightboxFallback" class="lightbox-fallback hidden">
+      <span style="font-size: 40px; margin-bottom: 10px;">📷</span>
+      <span style="font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.92);">Фото ещё не загружено</span>
+      <span id="lightboxFallbackPath" style="font-size: 12px; color: rgba(255,255,255,0.58); margin-top: 6px; word-break: break-all;"></span>
     </div>
   </div>
 
@@ -997,10 +1588,9 @@
 
       const progressFills = slides.map(function () {
         const track = document.createElement('div');
-        track.className = 'h-1 flex-1 bg-white/25 rounded-full overflow-hidden';
+        track.className = 'progress-track';
         const fill = document.createElement('div');
-        fill.className = 'h-full bg-white rounded-full transition-all duration-300';
-        fill.style.width = '0%';
+        fill.className = 'progress-fill';
         track.appendChild(fill);
         progressContainer.appendChild(track);
         return fill;
@@ -1215,61 +1805,61 @@
         }
       }, 1000);
 
-      // 4. Calendar (Slide 3) with 10 photos under photos/
+      // 4. Calendar (Slide 3) with 11 highlighted photos & full-screen lightbox (no captions)
       const calendarGrid = document.getElementById('calendarGrid');
       const monthButtons = Array.from(document.querySelectorAll('.cal-month-btn'));
-      const calendarModal = document.getElementById('calendarModal');
-      const calendarModalCard = document.getElementById('calendarModalCard');
-      const calModalDate = document.getElementById('calModalDate');
-      const calModalImg = document.getElementById('calModalImg');
-      const calModalFallback = document.getElementById('calModalFallback');
-      const calModalFallbackTitle = document.getElementById('calModalFallbackTitle');
-      const calModalFallbackHint = document.getElementById('calModalFallbackHint');
-      const calModalCaption = document.getElementById('calModalCaption');
-      const calModalCloseBtn = document.getElementById('calModalCloseBtn');
-      const calModalCloseIcon = document.getElementById('calModalCloseIcon');
+      const photoLightbox = document.getElementById('photoLightbox');
+      const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxFallback = document.getElementById('lightboxFallback');
+      const lightboxFallbackPath = document.getElementById('lightboxFallbackPath');
 
-      const MONTH_NAMES_GEN = { 9: 'октября', 10: 'ноября', 11: 'декабря' };
-      const CALENDAR_MEMORIES = {
-        '2026-10-21': { photo: 'photos/2026-10-21.jpg', caption: '21.10.2026 — Игрушки на кровати' },
-        '2026-10-25': { photo: 'photos/2026-10-25.jpg', caption: '25.10.2026 — Селфи вдвоём' },
-        '2026-10-29': { photo: 'photos/2026-10-29.jpg', caption: '29.10.2026 — В магазине у ёлок' },
-        '2026-10-30': { photo: 'photos/2026-10-30.jpg', caption: '30.10.2026 — Тыква в темноте' },
-        '2026-11-05': { photo: 'photos/2026-11-05.jpg', caption: '05.11.2026 — В магазине с выпечкой' },
-        '2026-11-08': { photo: 'photos/2026-11-08.jpg', caption: '08.11.2026 — С цветами и правами' },
-        '2026-11-11': { photo: 'photos/2026-11-11.jpg', caption: '11.11.2026 — Тарелка с макаронами-сердечками' },
-        '2026-11-30': { photo: 'photos/2026-11-30.jpg', caption: '30.11.2026 — С концерта' },
-        '2026-12-03': { photo: 'photos/2026-12-03.jpg', caption: '03.12.2026 — В шарфе под фонарём' },
-        '2026-12-25': { photo: 'photos/2026-12-25.jpg', caption: '25.12.2026 — Фен и волосы' }
-      };
+      const HIGHLIGHTED_DATES = new Set([
+        '2026-10-21',
+        '2026-10-25',
+        '2026-10-29',
+        '2026-10-30',
+        '2026-11-05',
+        '2026-11-08',
+        '2026-11-11',
+        '2026-11-30',
+        '2026-12-03',
+        '2026-12-21',
+        '2026-12-25'
+      ]);
 
-      function openCalendarDay(year, monthIndex, day) {
-        const mm = String(monthIndex + 1).padStart(2, '0');
-        const dd = String(day).padStart(2, '0');
-        const key = year + '-' + mm + '-' + dd;
-        const memory = CALENDAR_MEMORIES[key];
-        const dateLabel = day + ' ' + MONTH_NAMES_GEN[monthIndex] + ' ' + year;
-        const expectedPath = memory ? memory.photo : 'photos/' + key + '.jpg';
+      function openPhotoLightbox(dateKey) {
+        const photoPath = 'photos/' + dateKey + '.jpg';
+        lightboxImg.classList.add('hidden');
+        lightboxFallback.classList.add('hidden');
+        lightboxFallbackPath.textContent = photoPath;
 
-        calModalDate.textContent = dateLabel;
-        calModalFallbackTitle.textContent = memory ? memory.caption : 'Фото за ' + dateLabel;
-        calModalFallbackHint.textContent = 'Файл в превью не найден: ' + expectedPath;
-        calModalCaption.textContent = memory ? memory.caption : 'Здесь может быть фото за ' + dateLabel + ' ✨';
-
-        calModalImg.classList.add('hidden');
-        calModalFallback.classList.remove('hidden');
-
-        calModalImg.onload = function () {
-          calModalFallback.classList.add('hidden');
-          calModalImg.classList.remove('hidden');
+        lightboxImg.onload = function () {
+          lightboxFallback.classList.add('hidden');
+          lightboxImg.classList.remove('hidden');
         };
-        calModalImg.onerror = function () {
-          calModalImg.classList.add('hidden');
-          calModalFallback.classList.remove('hidden');
+        lightboxImg.onerror = function () {
+          lightboxImg.classList.add('hidden');
+          lightboxFallback.classList.remove('hidden');
         };
-        calModalImg.src = expectedPath;
-        calendarModal.classList.remove('hidden');
+
+        lightboxImg.src = photoPath;
+        photoLightbox.classList.remove('hidden');
       }
+
+      function closePhotoLightbox(e) {
+        if (e) e.stopPropagation();
+        photoLightbox.classList.add('hidden');
+      }
+
+      lightboxCloseBtn.addEventListener('click', closePhotoLightbox);
+      photoLightbox.addEventListener('click', function (e) {
+        if (e.target === photoLightbox) {
+          closePhotoLightbox(e);
+        }
+      });
+      lightboxImg.addEventListener('click', function (e) { e.stopPropagation(); });
+      lightboxFallback.addEventListener('click', function (e) { e.stopPropagation(); });
 
       function renderCalendarMonth(monthIndex) {
         const year = 2026;
@@ -1285,7 +1875,7 @@
           const mm = String(monthIndex + 1).padStart(2, '0');
           const dd = String(day).padStart(2, '0');
           const key = year + '-' + mm + '-' + dd;
-          const hasMemory = Boolean(CALENDAR_MEMORIES[key]);
+          const hasMemory = HIGHLIGHTED_DATES.has(key);
           const isAnniv = day === ANNIVERSARY_DAY && monthIndex >= 9;
 
           const btn = document.createElement('button');
@@ -1301,7 +1891,7 @@
 
           btn.addEventListener('click', function (e) {
             e.stopPropagation();
-            openCalendarDay(year, monthIndex, day);
+            openPhotoLightbox(key);
           });
           calendarGrid.appendChild(btn);
         }
@@ -1315,16 +1905,6 @@
           renderCalendarMonth(m);
         });
       });
-
-      function closeCalendarModal(e) {
-        if (e) e.stopPropagation();
-        calendarModal.classList.add('hidden');
-      }
-
-      calModalCloseBtn.addEventListener('click', closeCalendarModal);
-      calModalCloseIcon.addEventListener('click', closeCalendarModal);
-      calendarModal.addEventListener('click', closeCalendarModal);
-      calendarModalCard.addEventListener('click', function (e) { e.stopPropagation(); });
 
       renderCalendarMonth(9);
 
@@ -1421,7 +2001,6 @@
           incomingCallView.classList.add('hidden');
           incomingCallView.classList.remove('is-fading-out');
           callStatsView.classList.remove('hidden');
-          callStatsView.classList.add('flex');
           callStatsView.classList.add('is-fading-out');
 
           requestAnimationFrame(function () {
@@ -1550,7 +2129,6 @@
         callAnswered = false;
         updateNavBarVisibility();
         callStatsView.classList.add('hidden');
-        callStatsView.classList.remove('flex');
         callStatsView.classList.remove('is-fading-out');
         incomingCallView.classList.remove('hidden');
         incomingCallView.classList.remove('is-fading-out');
@@ -1591,7 +2169,8 @@
         if (colorRevealed || colorSpinning) return;
         colorSpinning = true;
         revealColorBtn.disabled = true;
-        revealColorBtn.classList.add('opacity-0', 'pointer-events-none');
+        revealColorBtn.style.opacity = '0';
+        revealColorBtn.style.pointerEvents = 'none';
         colorVeilIdle.style.opacity = '0';
 
         let i = 0;
@@ -1617,7 +2196,6 @@
             setTimeout(function () {
               colorRevealIntro.classList.add('hidden');
               colorRevealResult.classList.remove('hidden');
-              colorRevealResult.classList.add('flex');
               colorRevealed = true;
               colorSpinning = false;
               updateNavBarVisibility();
@@ -1715,6 +2293,8 @@
 
       closeSurpriseBtn.addEventListener('click', closeSurpriseModal);
       surpriseModal.addEventListener('click', closeSurpriseModal);
+      surpriseModalCard.addEventListener('click', function (e) { e.stopPropagation(); });
+
       showSlide(0);
     })();
   </script>
