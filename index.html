@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Егор и София</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -34,7 +32,6 @@
       justify-content: center;
     }
 
-    /* Строго зафиксированный в пределах viewport контейнер приложения */
     .app-frame {
       position: relative;
       width: 100%;
@@ -48,31 +45,93 @@
 
     @media (min-width: 640px) {
       .app-frame {
-        max-width: 448px;
-        height: min(100dvh, 860px);
-        max-height: min(100dvh, 860px);
+        max-width: 560px;
+        height: min(100dvh, 900px);
+        max-height: min(100dvh, 900px);
+        border-radius: 36px;
         box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.1);
       }
+    }
+
+    /* Cross-fading background layers */
+    #bgLayer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-layer-plane {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bg-layer-plane.active {
+      opacity: 1;
+    }
+
+    .bg-slide-1 {
+      background:
+        radial-gradient(circle at 18% 12%, #ff2e88 0%, transparent 50%),
+        radial-gradient(circle at 86% 88%, #3b28ff 0%, transparent 52%),
+        linear-gradient(155deg, #b81d6d 0%, #3b1054 48%, #15145a 100%);
+    }
+
+    .bg-slide-2,
+    .bg-slide-3 {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(0, 210, 255, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(106, 17, 203, 0.58) 0%, transparent 55%),
+        linear-gradient(160deg, #071326 0%, #0a0918 100%);
+    }
+
+    /* Slide 4: deep emerald-to-navy gradient */
+    .bg-slide-4 {
+      background:
+        radial-gradient(circle at 50% 14%, rgba(36, 86, 65, 0.78) 0%, transparent 50%),
+        radial-gradient(circle at 16% 88%, rgba(12, 54, 74, 0.72) 0%, transparent 58%),
+        linear-gradient(178deg, #12281f 0%, #0a171b 48%, #040a11 100%);
+    }
+
+    .bg-slide-5 {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(157, 23, 77, 0.72) 0%, transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(88, 28, 135, 0.7) 0%, transparent 54%),
+        linear-gradient(160deg, #1c0713 0%, #0d0714 100%);
+    }
+
+    .bg-slide-6 {
+      background: linear-gradient(145deg, #312e81 0%, #701a75 50%, #0f172a 100%);
+    }
+
+    .bg-slide-7 {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(245, 158, 11, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 82% 86%, rgba(225, 29, 72, 0.78) 0%, transparent 50%),
+        linear-gradient(165deg, #451a03 0%, #140b0e 48%, #3b081b 100%);
     }
 
     .slides-stage {
       flex: 1;
       position: relative;
-      overflow: hidden;
       z-index: 10;
+      width: 100%;
+      overflow: hidden;
     }
 
-    /* Каждый слайд прокручивается независимо и прозрачен, чтобы видеть плавный кроссфейд фона */
     .slide {
       position: absolute;
       inset: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: calc(64px + env(safe-area-inset-top)) 22px calc(100px + env(safe-area-inset-bottom));
+      padding: calc(74px + env(safe-area-inset-top)) 20px calc(98px + env(safe-area-inset-bottom));
       overflow-y: auto;
       scrollbar-width: none;
-      background: transparent;
       opacity: 0;
       pointer-events: none;
       transform: scale(1.03);
@@ -87,57 +146,6 @@
       opacity: 1;
       pointer-events: auto;
       transform: scale(1);
-    }
-
-    /* Слои фонов с плавным перетеканием между слайдами */
-    .bg-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.85s ease-in-out;
-    }
-
-    .bg-slide.active {
-      opacity: 1;
-    }
-
-    /* Слайд 1: яркий градиент маджента/розовый -> глубокий фиолетовый -> насыщенный синий */
-    .bg-slide-1 {
-      background:
-        radial-gradient(circle at 18% 12%, #ff2e88 0%, transparent 50%),
-        radial-gradient(circle at 86% 88%, #3b28ff 0%, transparent 52%),
-        linear-gradient(155deg, #b81d6d 0%, #3b1054 48%, #15145a 100%);
-    }
-
-    /* Слайды 2 и 3: глубокий фиолетово-индиго -> тёмный тил */
-    .bg-slide-2,
-    .bg-slide-3 {
-      background:
-        radial-gradient(circle at 80% 15%, rgba(0, 210, 255, 0.42) 0%, transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(106, 17, 203, 0.58) 0%, transparent 55%),
-        linear-gradient(160deg, #071326 0%, #0a0918 100%);
-    }
-
-    /* Слайд 4 (новый): тёмный экран звонка / статистики в стиле iOS */
-    .bg-slide-call {
-      background:
-        radial-gradient(circle at 50% 18%, rgba(52, 199, 89, 0.22) 0%, transparent 50%),
-        radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.28) 0%, transparent 52%),
-        linear-gradient(175deg, #1a1f2b 0%, #0d1017 55%, #07080d 100%);
-    }
-
-    /* Слайд 5 (бывший 4): глубокий винно-розовый и сливовый */
-    .bg-slide-4 {
-      background:
-        radial-gradient(circle at 22% 18%, rgba(157, 23, 77, 0.72) 0%, transparent 48%),
-        radial-gradient(circle at 82% 80%, rgba(88, 28, 135, 0.7) 0%, transparent 54%),
-        linear-gradient(160deg, #1c0713 0%, #0d0714 100%);
-    }
-
-    /* Слайд 6 (бывший 5): Цвет года — плавный перелив */
-    .bg-slide-5 {
-      background: linear-gradient(145deg, #312e81 0%, #701a75 50%, #0f172a 100%);
-      transition: opacity 0.85s ease-in-out, background 0.8s ease-in-out;
     }
 
     .color-veil {
@@ -171,15 +179,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Слайд 7 (бывший 6): тёплый янтарно-золотой сверху слева -> тёмный -> насыщенный малиновый снизу */
-    .bg-slide-6 {
-      background:
-        radial-gradient(circle at 20% 10%, rgba(245, 158, 11, 0.72) 0%, transparent 45%),
-        radial-gradient(circle at 82% 86%, rgba(225, 29, 72, 0.78) 0%, transparent 50%),
-        linear-gradient(165deg, #451a03 0%, #140b0e 48%, #3b081b 100%);
-    }
-
-    /* Glassmorphism и Liquid Glass */
     .glass {
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(18px);
@@ -214,14 +213,12 @@
       pointer-events: none;
     }
 
-    /* Подпись «Я ценю каждую секунду» на Слайде 2 */
     .seconds-callout-pill {
       background: rgba(255, 255, 255, 0.92);
       border: 1.5px solid rgba(255, 255, 255, 0.98);
       color: #000000;
     }
 
-    /* Анимации появления контента */
     .slide.active .anim-up {
       animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -234,100 +231,203 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* iOS Slide to Answer Slider */
+    /* ==================== SLIDE 4: IOS INCOMING CALL & STATS ==================== */
+    .ios-call-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+      width: 100%;
+      padding: 12px 4px 12px;
+    }
+
+    .ios-avatar-ring {
+      width: 104px;
+      height: 104px;
+      border-radius: 999px;
+      background: rgba(56, 76, 65, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+      animation: callAvatarPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes callAvatarPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .ios-action-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .ios-action-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
     .slide-to-answer-track {
       position: relative;
       width: 100%;
-      height: 68px;
+      height: 76px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.09) 62%, rgba(235, 196, 168, 0.24) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.1) 52%, rgba(255, 255, 255, 0.18) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 6px;
-      display: flex;
-      align-items: center;
-      user-select: none;
-      touch-action: none;
       overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .slide-to-answer-fill {
+      display: none;
     }
 
     .slide-to-answer-label {
       position: absolute;
-      left: 72px;
-      right: 22px;
-      text-align: center;
-      font-size: 17px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 72px;
+      padding-right: 18px;
       pointer-events: none;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0%, #ffffff 50%, rgba(255, 255, 255, 0.45) 100%);
-      background-size: 220% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shimmerSlideText 2.6s ease-in-out infinite;
       transition: opacity 0.2s ease;
     }
 
-    @keyframes shimmerSlideText {
-      0% { background-position: 100% 0; }
-      100% { background-position: -100% 0; }
+    .slide-to-answer-text {
+      position: relative;
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.56) 38%,
+        rgba(255, 255, 255, 1) 50%,
+        rgba(255, 255, 255, 0.56) 62%,
+        rgba(255, 255, 255, 0.56) 100%
+      );
+      background-size: 240% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      animation: iosSlideShimmer 3.6s ease-in-out infinite;
+      will-change: background-position;
+    }
+
+    @keyframes iosSlideShimmer {
+      0% { background-position: 120% 0; }
+      55% { background-position: -20% 0; }
+      100% { background-position: -20% 0; }
     }
 
     .slide-to-answer-thumb {
       position: relative;
       z-index: 2;
-      width: 56px;
-      height: 56px;
+      width: 64px;
+      height: 64px;
       border-radius: 999px;
       background: #ffffff;
-      color: #34c759;
+      color: #22c55e;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       cursor: grab;
-      flex-shrink: 0;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
     }
 
     .slide-to-answer-thumb:active {
       cursor: grabbing;
     }
 
-    .slide-to-answer-thumb.snapping {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    .call-toast {
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      transform: translate3d(-50%, -12px, 0);
+      z-index: 30;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(24, 34, 31, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
-    /* Анимация статистики звонка после принятия */
-    @keyframes callStatReveal {
-      from { opacity: 0; transform: translateY(18px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .call-toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
     }
 
-    @keyframes emeraldGlowPulse {
-      0%, 100% {
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(16, 185, 129, 0.24);
-      }
-      50% {
-        box-shadow: 0 14px 36px rgba(16, 185, 129, 0.22), 0 0 28px rgba(16, 185, 129, 0.25);
-      }
+    .call-view-panel {
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
-    .call-stats-enter {
-      animation: callStatReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .call-view-panel.is-fading-out {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+      pointer-events: none;
     }
 
-    .call-stats-delay-1 { animation-delay: 0.08s; }
-    .call-stats-delay-2 { animation-delay: 0.18s; }
-    .call-stats-delay-3 { animation-delay: 0.28s; }
-
-    .call-stat-glow {
-      animation: emeraldGlowPulse 3.2s ease-in-out infinite;
+    .call-stat-reveal {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
     }
 
-    /* 3D Флип-карточки (Слайд 5) */
+    .call-stat-reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .call-emerald-card {
+      background: linear-gradient(180deg, rgba(40, 56, 51, 0.72) 0%, rgba(28, 40, 38, 0.84) 100%);
+      border: 1px solid rgba(110, 231, 183, 0.26);
+      box-shadow: 0 0 38px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .call-breakdown-card {
+      background: rgba(34, 45, 47, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* 3D Flip Cards (Slide 5) */
     .flip-card {
       perspective: 1000px;
       height: 120px;
@@ -367,7 +467,7 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
-    /* Календарь (Слайд 3) — строго без свечения и теней */
+    /* Calendar (Slide 3) */
     .cal-month-btn {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -392,7 +492,6 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: rgba(255, 255, 255, 0.9);
-      box-shadow: none;
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
@@ -421,7 +520,6 @@
       background: #8b5cf6;
     }
 
-    /* Чёткое конфетти поверх модалки и размытия */
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -433,30 +531,24 @@
   </style>
 </head>
 <body>
-  <!-- Локальные аудиофайлы рядом с index.html -->
   <audio id="bgMusic" src="track.mp3" loop preload="auto"></audio>
   <audio id="ringtoneAudio" src="ringtone.mp3" loop preload="auto"></audio>
 
-  <!-- Полотно конфетти на самом переднем плане (z-60) -->
   <canvas id="confettiCanvas"></canvas>
 
   <div class="app-frame" id="appFrame">
-    <!-- Выделенный фоновый слой для плавного кроссфейда между слайдами -->
-    <div id="bgLayer" class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-      <div class="bg-slide bg-slide-1 active" data-bg-index="0"></div>
-      <div class="bg-slide bg-slide-2" data-bg-index="1"></div>
-      <div class="bg-slide bg-slide-3" data-bg-index="2"></div>
-      <div class="bg-slide bg-slide-call" data-bg-index="3"></div>
-      <div class="bg-slide bg-slide-4" data-bg-index="4"></div>
-      <div class="bg-slide bg-slide-5" data-bg-index="5">
-        <div id="colorVeilIdle" class="color-veil idle-glow"></div>
-        <div id="colorVeilStepA" class="color-veil step-layer"></div>
-        <div id="colorVeilStepB" class="color-veil step-layer"></div>
-      </div>
-      <div class="bg-slide bg-slide-6" data-bg-index="6"></div>
+    <!-- Background cross-fade layer -->
+    <div id="bgLayer" aria-hidden="true">
+      <div class="bg-layer-plane bg-slide-1 active" data-bg="0"></div>
+      <div class="bg-layer-plane bg-slide-2" data-bg="1"></div>
+      <div class="bg-layer-plane bg-slide-3" data-bg="2"></div>
+      <div class="bg-layer-plane bg-slide-4" data-bg="3"></div>
+      <div class="bg-layer-plane bg-slide-5" data-bg="4"></div>
+      <div class="bg-layer-plane bg-slide-6" data-bg="5"></div>
+      <div class="bg-layer-plane bg-slide-7" data-bg="6"></div>
     </div>
 
-    <!-- Верхняя панель: 7 сегментов прогресса + кнопка звука -->
+    <!-- Top bar: 7 progress segments + mute button -->
     <div class="absolute top-0 left-0 right-0 z-30 px-4 pb-2 pointer-events-none" style="padding-top: calc(12px + env(safe-area-inset-top));">
       <div class="flex gap-1.5 w-full" id="progressBars"></div>
       <div class="flex items-center justify-end mt-3">
@@ -473,9 +565,9 @@
       </div>
     </div>
 
-    <!-- Слайды -->
+    <!-- Slides -->
     <div class="slides-stage">
-      <!-- ==================== СЛАЙД 1: ИНТРО ==================== -->
+      <!-- Slide 1: Intro -->
       <section class="slide active" data-slide="0">
         <div class="flex flex-col items-center text-center my-auto">
           <div class="anim-up glass rounded-full px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-white/95 border border-white/25 mb-6">
@@ -502,7 +594,7 @@
         </div>
       </section>
 
-      <!-- ==================== СЛАЙД 2: ЖИВОЙ ТАЙМЕР ==================== -->
+      <!-- Slide 2: Live Timer -->
       <section class="slide" data-slide="1">
         <div class="flex flex-col items-center text-center w-full my-auto">
           <span class="anim-up text-xs font-bold uppercase tracking-widest text-cyan-300 mb-2">
@@ -550,7 +642,7 @@
         </div>
       </section>
 
-      <!-- ==================== СЛАЙД 3: ИНТЕРАКТИВНЫЙ КАЛЕНДАРЬ ==================== -->
+      <!-- Slide 3: Interactive Calendar -->
       <section class="slide" data-slide="2">
         <div class="flex flex-col items-center text-center w-full my-auto">
           <span class="anim-up text-xs font-bold uppercase tracking-widest text-indigo-300 mb-1">
@@ -575,7 +667,7 @@
             </button>
           </div>
 
-          <div class="anim-up delay-3 rounded-3xl p-3.5 w-full bg-white/10 backdrop-blur-md border border-white/15" style="box-shadow: none;">
+          <div class="anim-up delay-3 rounded-3xl p-3.5 w-full bg-white/10 backdrop-blur-md border border-white/15">
             <div class="grid grid-cols-7 gap-1.5 mb-2 text-[10px] font-bold uppercase tracking-wider text-white/50">
               <div>Пн</div>
               <div>Вт</div>
@@ -589,7 +681,7 @@
             <div class="flex items-center justify-center gap-3 mt-3 pt-2.5 border-t border-white/10 text-[10px] text-white/65">
               <span class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#8b5cf6]"></span>
-                Есть момент
+                Есть фото
               </span>
               <span class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-sm bg-[#7c3aed]/75 border border-white/60"></span>
@@ -600,102 +692,104 @@
         </div>
       </section>
 
-      <!-- ==================== СЛАЙД 4: ВХОДЯЩИЙ ЗВОНОК (iOS SLIDE TO ANSWER) -> СТАТИСТИКА ==================== -->
-      <section class="slide" id="callSlide" data-slide="3">
-        <!-- Экран входящего звонка -->
-        <div id="callIncomingView" class="flex flex-col items-center justify-between text-center w-full h-full py-4">
-          <div class="flex flex-col items-center mt-5">
-            <span class="anim-up text-xs font-semibold uppercase tracking-widest text-white/60 mb-3">
-              Входящий вызов
-            </span>
-            <div class="anim-up delay-1 w-24 h-24 rounded-full glass border border-white/25 flex items-center justify-center text-4xl font-black text-white mb-4">
-              Е
-            </div>
-            <h2 class="anim-up delay-1 text-3xl font-bold tracking-tight text-white">
-              Eгоооооооооr
-            </h2>
-            <p class="anim-up delay-2 text-sm text-white/65 mt-1">
-              мобильный
-            </p>
+      <!-- Slide 4: iOS Incoming Call & Call Stats -->
+      <section class="slide" data-slide="3">
+        <div class="ios-call-shell relative w-full my-auto">
+          <div id="callToast" class="call-toast" role="status" aria-live="polite">
+            Напоминание - я тебя люблю!
           </div>
 
-          <div class="anim-up delay-3 flex flex-col items-center w-full gap-6 mb-2">
-            <div class="flex items-center justify-center gap-14">
-              <button id="remindMeBtn" type="button" class="flex flex-col items-center gap-2 active:scale-95 transition">
-                <div class="w-12 h-12 rounded-full glass flex items-center justify-center text-white">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="13" r="7" />
-                    <path stroke-linecap="round" d="M12 10v3l2 1.5M5 4l3-2M19 4l-3-2" />
+          <!-- Incoming Call View -->
+          <div id="incomingCallView" class="call-view-panel flex flex-col justify-between flex-1 min-h-[490px]">
+            <div class="flex flex-col items-center text-center pt-3">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/65 mb-5">
+                входящий вызов
+              </span>
+              <div class="ios-avatar-ring mb-5">E</div>
+              <h2 class="text-[31px] font-extrabold tracking-tight text-white leading-tight break-all">
+                Eгоооооооооr
+              </h2>
+              <p class="text-sm text-white/65 mt-1.5">мобильный</p>
+            </div>
+
+            <div class="flex flex-col items-center w-full mt-auto pt-20">
+              <div class="flex items-center justify-center gap-12 mb-11">
+                <button id="remindMeBtn" type="button" class="flex flex-col items-center gap-2">
+                  <span class="ios-action-btn" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <circle cx="12" cy="13" r="8" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 1.5M5 3L2 6M22 6l-3-3" />
+                    </svg>
+                  </span>
+                  <span class="text-xs font-medium text-white/85">Remind Me</span>
+                </button>
+
+                <button id="messageBtn" type="button" class="flex flex-col items-center gap-2">
+                  <span class="ios-action-btn" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.07 2.76 5.51-.18 1.48-.82 2.86-1.85 3.93a.5.5 0 00.46.84c2.12-.29 4.09-1.08 5.65-2.16.95.24 1.95.38 2.98.38 5.52 0 10-3.58 10-8s-4.48-8-10-8z" />
+                    </svg>
+                  </span>
+                  <span class="text-xs font-medium text-white/85">Message</span>
+                </button>
+              </div>
+
+              <div id="slideToAnswerTrack" class="slide-to-answer-track" role="slider" aria-label="slide to answer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="slideToAnswerFill" class="slide-to-answer-fill"></div>
+                <div id="slideToAnswerLabel" class="slide-to-answer-label">
+                  <span class="slide-to-answer-text">slide to answer</span>
+                </div>
+                <div id="slideToAnswerThumb" class="slide-to-answer-thumb">
+                  <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.24 1.01l-2.2 2.2z" />
                   </svg>
                 </div>
-                <span class="text-xs font-medium text-white/85">Remind Me</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Call Stats View -->
+          <div id="callStatsView" class="call-view-panel hidden flex-col items-center text-center w-full py-2 space-y-4">
+            <div class="call-stat-reveal flex flex-col items-center" data-call-step="0">
+              <span class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-emerald-300">
+                РАЗГОВАРИВАЛИ ДАЖЕ КОГДА НЕ РЯДОМ
+              </span>
+              <h2 class="text-[30px] font-black tracking-tight text-white mt-1.5 leading-tight">
+                Мы проговорили
+              </h2>
+            </div>
+
+            <div class="call-stat-reveal call-emerald-card rounded-[28px] px-5 py-6 w-full flex flex-col items-center" data-call-step="1">
+              <div id="statMinutes" class="text-[42px] font-black tabular-nums text-white leading-none">0 мин</div>
+              <div class="mt-4 px-4 py-1.5 rounded-full bg-emerald-950/75 border border-emerald-400/35 text-xs font-bold text-emerald-200">
+                это больше 35-ти часов!)
+              </div>
+            </div>
+
+            <div class="call-stat-reveal call-breakdown-card rounded-[22px] w-full divide-y divide-white/10 text-sm" data-call-step="2">
+              <div class="flex items-center justify-between px-4 py-3.5">
+                <span class="text-white/75 font-medium">По телефону</span>
+                <span class="text-white font-bold tabular-nums">649 мин 34 сек</span>
+              </div>
+              <div class="flex items-center justify-between px-4 py-3.5">
+                <span class="text-white/75 font-medium">По телеграму</span>
+                <span class="text-white font-bold tabular-nums">1460 мин 30 сек</span>
+              </div>
+            </div>
+
+            <div class="call-stat-reveal flex flex-col items-center gap-3 pt-1" data-call-step="3">
+              <div class="px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/80">
+                Данные с 24.10.2026
+              </div>
+              <button id="replayCallBtn" type="button" class="liquid-glass-btn rounded-full px-5 py-2 text-xs font-bold">
+                Показать звонок ещё раз
               </button>
-
-              <button id="messageCallBtn" type="button" class="flex flex-col items-center gap-2 active:scale-95 transition">
-                <div class="w-12 h-12 rounded-full glass flex items-center justify-center text-white">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3C6.48 3 2 6.58 2 11c0 2.02.94 3.87 2.49 5.28-.14 1.38-.73 2.75-1.56 3.74a.5.5 0 00.46.81c1.82-.19 3.63-.86 4.94-1.69 1.16.26 2.39.4 3.67.4 5.52 0 10-3.58 10-8s-4.48-8-10-8z" />
-                  </svg>
-                </div>
-                <span class="text-xs font-medium text-white/85">Message</span>
-              </button>
             </div>
-
-            <div id="slideToAnswerTrack" class="slide-to-answer-track" role="slider" tabindex="0" aria-label="slide to answer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div id="slideToAnswerThumb" class="slide-to-answer-thumb">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z" />
-                </svg>
-              </div>
-              <span id="slideToAnswerLabel" class="slide-to-answer-label">slide to answer</span>
-            </div>
-
-            <p id="callActionHint" class="text-[11px] text-emerald-200/90 min-h-[16px] font-medium"></p>
-          </div>
-        </div>
-
-        <!-- Экран статистики после принятия вызова -->
-        <div id="callStatsView" class="hidden flex-col items-center text-center w-full my-auto">
-          <span id="callStatsEyebrow" class="text-xs font-bold uppercase tracking-widest text-emerald-300 mb-2">
-            Разговаривали даже когда не рядом
-          </span>
-          <h2 id="callStatsTitle" class="text-3xl font-black tracking-tight leading-tight text-white mb-5">
-            Мы проговорили
-          </h2>
-
-          <div id="callStatsMainCard" class="glass call-stat-glow rounded-3xl p-6 w-full border border-emerald-300/30">
-            <div class="text-4xl font-black tabular-nums tracking-tight text-white leading-tight">
-              <span id="callStatMinutes">0</span> мин
-            </div>
-            <div class="text-xl font-bold tabular-nums text-emerald-200 mt-1">
-              <span id="callStatSeconds">0</span> сек
-            </div>
-            <div class="mt-3 inline-flex items-center rounded-full bg-emerald-400/15 border border-emerald-300/30 px-3.5 py-1 text-xs font-bold text-emerald-100">
-              это больше 35-ти часов!)
-            </div>
-          </div>
-
-          <div id="callStatsBreakdownCard" class="glass rounded-2xl p-4 w-full mt-4 border border-white/15">
-            <div class="flex flex-col gap-2 text-xs font-semibold text-white/80">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-white/60">По телефону</span>
-                <span class="tabular-nums text-white">649 мин 34 сек</span>
-              </div>
-              <div class="h-px bg-white/10"></div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-white/60">По телеграму</span>
-                <span class="tabular-nums text-white">1460 мин 30 сек</span>
-              </div>
-            </div>
-          </div>
-
-          <div id="callStatsDateNote" class="mt-3 inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-[11px] font-medium text-white/70">
-            Данные с 24.10.2026
           </div>
         </div>
       </section>
 
-      <!-- ==================== СЛАЙД 5: ПОЧЕМУ ТЫ ЛУЧШАЯ ==================== -->
+      <!-- Slide 5: 3D Flip Cards -->
       <section class="slide" data-slide="4">
         <div class="flex flex-col items-center text-center w-full my-auto">
           <span class="anim-up text-xs font-bold uppercase tracking-widest text-rose-200 mb-2">
@@ -760,8 +854,12 @@
         </div>
       </section>
 
-      <!-- ==================== СЛАЙД 6: ЦВЕТ ГОДА (ИНТЕРАКТИВ) ==================== -->
+      <!-- Slide 6: Color of the Year -->
       <section class="slide" id="colorYearSlide" data-slide="5">
+        <div id="colorVeilIdle" class="color-veil idle-glow"></div>
+        <div id="colorVeilStepA" class="color-veil step-layer"></div>
+        <div id="colorVeilStepB" class="color-veil step-layer"></div>
+
         <div class="relative z-10 flex flex-col items-center text-center w-full my-auto">
           <h2 class="anim-up text-4xl font-black tracking-tight text-white">
             Цвет года
@@ -771,7 +869,7 @@
             <p id="colorSpinLabel" class="text-base font-semibold text-white/90 min-h-[28px] mb-6 transition-opacity duration-500">
               Каким он был для нас?
             </p>
-            <button id="revealColorBtn" type="button" class="liquid-glass-btn px-10 py-4 rounded-full font-extrabold text-base">
+            <button id="revealColorBtn" type="button" class="liquid-glass-btn px-12 py-4.5 rounded-full font-extrabold text-lg">
               Узнать
             </button>
           </div>
@@ -789,7 +887,7 @@
         </div>
       </section>
 
-      <!-- ==================== СЛАЙД 7: ФИНАЛ И СЮРПРИЗ ==================== -->
+      <!-- Slide 7: Finale & Surprise -->
       <section class="slide" data-slide="6">
         <div class="flex flex-col items-center text-center w-full my-auto">
           <span class="anim-up text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-2">
@@ -815,7 +913,7 @@
       </section>
     </div>
 
-    <!-- Нижняя панель навигации: СТРОГО внутри app-frame, скрыта на Слайде 1 и во время входящего звонка -->
+    <!-- Persistent Bottom Navigation (#navBar) -->
     <nav id="navBar" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); display: none; align-items: center; justify-content: space-between;">
       <button id="prevBtn" type="button" class="liquid-glass-btn rounded-full px-5 py-2.5 text-sm font-bold">
         ← Назад
@@ -826,7 +924,7 @@
       </button>
     </nav>
 
-    <!-- Модальное окно сюрприза (z-50) -->
+    <!-- Surprise Modal -->
     <div id="surpriseModal" class="hidden absolute inset-0 z-50 flex items-center justify-center p-5 bg-black/70 backdrop-blur-md">
       <div id="surpriseModalCard" class="rounded-3xl p-7 w-full max-w-[330px] text-center bg-[#181614]/95 border border-amber-300/35 shadow-2xl">
         <div class="text-5xl mb-5 select-none" aria-hidden="true">🎄 🎁</div>
@@ -842,7 +940,7 @@
       </div>
     </div>
 
-    <!-- Модальное окно фото дня (Слайд 3, z-50) -->
+    <!-- Calendar Modal -->
     <div id="calendarModal" class="hidden absolute inset-0 z-50 flex items-center justify-center p-5 bg-black/70 backdrop-blur-md">
       <div id="calendarModalCard" class="glass rounded-3xl p-4 w-full max-w-[330px] text-center border border-white/25 shadow-2xl">
         <div class="flex items-center justify-between mb-3 px-1">
@@ -858,7 +956,7 @@
             <span class="text-3xl mb-2">📷</span>
             <span id="calModalFallbackTitle" class="text-xs font-bold text-white/90">Фото за этот день</span>
             <span id="calModalFallbackHint" class="text-[11px] text-white/55 mt-1 leading-snug">
-              Добавь файл в calendar/2026-10-24.jpg
+              Добавь файл в photos/2026-10-21.jpg
             </span>
           </div>
         </div>
@@ -880,84 +978,22 @@
 
       const START_DATE = new Date('2026-10-24T00:00:00+03:00');
       const ANNIVERSARY_DAY = 24;
-      const CALL_SLIDE_INDEX = 3;
 
-      // =========================================================================
-      // 1. АУДИО (track.mp3 + ringtone.mp3 handoff, без синтезатора и вибрации)
-      // =========================================================================
-      const bgMusic = document.getElementById('bgMusic');
-      const ringtoneAudio = document.getElementById('ringtoneAudio');
-      const muteBtn = document.getElementById('muteBtn');
-      const iconSoundOn = document.getElementById('iconSoundOn');
-      const iconSoundOff = document.getElementById('iconSoundOff');
-
-      let soundEnabled = false;
-      let callAnswered = false;
-      let currentSlide = 0;
-
-      function updateAudioUI(enabled) {
-        soundEnabled = enabled;
-        iconSoundOn.classList.toggle('hidden', !enabled);
-        iconSoundOff.classList.toggle('hidden', enabled);
-      }
-
-      function stopRingtone() {
-        try {
-          ringtoneAudio.pause();
-          ringtoneAudio.currentTime = 0;
-        } catch (err) {
-          // Игнорируем ошибки остановки медиа
-        }
-      }
-
-      async function syncAudioForState() {
-        const shouldRing = soundEnabled && currentSlide === CALL_SLIDE_INDEX && !callAnswered;
-        if (shouldRing) {
-          try {
-            bgMusic.pause();
-          } catch (err) {
-            // Игнорируем ошибки паузы
-          }
-          try {
-            await ringtoneAudio.play();
-          } catch (err) {
-            // Автовоспроизведение может быть заблокировано до жеста
-          }
-          return;
-        }
-
-        stopRingtone();
-        if (soundEnabled) {
-          try {
-            await bgMusic.play();
-          } catch (err) {
-            // Игнорируем ошибки воспроизведения
-          }
-        } else {
-          try {
-            bgMusic.pause();
-          } catch (err) {
-            // Игнорируем ошибки паузы
-          }
-        }
-      }
-
-      async function setSoundEnabled(enabled) {
-        updateAudioUI(enabled);
-        await syncAudioForState();
-      }
-
-      // =========================================================================
-      // 2. НАВИГАЦИЯ ПО 7 СЛАЙДАМ (ТОЛЬКО РУЧНЫЕ КНОПКИ)
-      // =========================================================================
+      // 1. Navigation & #bgLayer cross-fade
       const slides = Array.from(document.querySelectorAll('.slide'));
-      const bgSlides = Array.from(document.querySelectorAll('#bgLayer .bg-slide'));
+      const bgPlanes = Array.from(document.querySelectorAll('.bg-layer-plane'));
       const progressContainer = document.getElementById('progressBars');
       const navBar = document.getElementById('navBar');
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
       const slideCounter = document.getElementById('slideCounter');
       const startBtn = document.getElementById('startBtn');
+
+      let currentSlide = 0;
+      let audioEnabled = false;
+      let callAnswered = false;
+      let colorRevealed = false;
+      let timerEntrancePlayed = false;
 
       const progressFills = slides.map(function () {
         const track = document.createElement('div');
@@ -970,34 +1006,40 @@
         return fill;
       });
 
-      function updateNavVisibility() {
-        const hideForIncomingCall = currentSlide === CALL_SLIDE_INDEX && !callAnswered;
-        navBar.style.display = (currentSlide === 0 || hideForIncomingCall) ? 'none' : 'flex';
+      function updateNavBarVisibility() {
+        const hideForIncomingCall = currentSlide === 3 && !callAnswered;
+        const hideForColorReveal = currentSlide === 5 && !colorRevealed;
+        navBar.style.display = (currentSlide === 0 || hideForIncomingCall || hideForColorReveal) ? 'none' : 'flex';
       }
 
       function showSlide(index) {
         if (index < 0 || index >= slides.length) return;
         currentSlide = index;
 
+        bgPlanes.forEach(function (plane, i) {
+          plane.classList.toggle('active', i === currentSlide);
+        });
+
         slides.forEach(function (slide, i) {
           slide.classList.toggle('active', i === currentSlide);
           slide.scrollTop = 0;
-        });
-
-        bgSlides.forEach(function (bg, i) {
-          bg.classList.toggle('active', i === currentSlide);
         });
 
         progressFills.forEach(function (fill, i) {
           fill.style.width = i <= currentSlide ? '100%' : '0%';
         });
 
-        updateNavVisibility();
+        updateNavBarVisibility();
         prevBtn.disabled = currentSlide === 0;
         nextBtn.disabled = currentSlide === slides.length - 1;
         slideCounter.textContent = (currentSlide + 1) + ' / ' + slides.length;
 
-        syncAudioForState();
+        if (currentSlide === 1 && !timerEntrancePlayed) {
+          timerEntrancePlayed = true;
+          runTimerEntranceAnimation();
+        }
+
+        syncAudioForSlide(currentSlide);
       }
 
       prevBtn.addEventListener('click', function (e) {
@@ -1010,22 +1052,61 @@
         showSlide(currentSlide + 1);
       });
 
+      // 2. Audio handoff (track.mp3 <-> ringtone.mp3)
+      const bgMusic = document.getElementById('bgMusic');
+      const ringtoneAudio = document.getElementById('ringtoneAudio');
+      const muteBtn = document.getElementById('muteBtn');
+      const iconSoundOn = document.getElementById('iconSoundOn');
+      const iconSoundOff = document.getElementById('iconSoundOff');
+
+      function updateAudioUI(playing) {
+        iconSoundOn.classList.toggle('hidden', !playing);
+        iconSoundOff.classList.toggle('hidden', playing);
+      }
+
+      function safePlay(audioEl) {
+        if (!audioEl) return;
+        try {
+          const promise = audioEl.play();
+          if (promise && typeof promise.catch === 'function') {
+            promise.catch(function () {});
+          }
+        } catch (_) {}
+      }
+
+      function syncAudioForSlide(slideIndex) {
+        const shouldRing = audioEnabled && slideIndex === 3 && !callAnswered;
+        const shouldPlayTrack = audioEnabled && !shouldRing;
+
+        if (shouldRing) {
+          bgMusic.pause();
+          safePlay(ringtoneAudio);
+          updateAudioUI(true);
+        } else if (shouldPlayTrack) {
+          ringtoneAudio.pause();
+          ringtoneAudio.currentTime = 0;
+          safePlay(bgMusic);
+          updateAudioUI(true);
+        } else {
+          ringtoneAudio.pause();
+          bgMusic.pause();
+          updateAudioUI(false);
+        }
+      }
+
       startBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        setSoundEnabled(true);
+        audioEnabled = true;
         showSlide(1);
       });
 
       muteBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        setSoundEnabled(!soundEnabled);
+        audioEnabled = !audioEnabled;
+        syncAudioForSlide(currentSlide);
       });
 
-      showSlide(0);
-
-      // =========================================================================
-      // 3. ЖИВОЙ ТАЙМЕР (СЛАЙД 2)
-      // =========================================================================
+      // 3. Live Timer (Slide 2) with easeOutQuint deceleration entrance (~3.4s)
       const elDays = document.getElementById('timerDays');
       const elDaysLabel = document.getElementById('timerDaysLabel');
       const elHours = document.getElementById('timerHours');
@@ -1033,32 +1114,28 @@
       const elSeconds = document.getElementById('timerSeconds');
       const elNextAnniv = document.getElementById('nextAnniversaryText');
 
+      let timerEntranceActive = false;
+      let timerEntranceRafId = null;
+
       function declOfNum(n, titles) {
-        const abs = Math.abs(Number(n)) || 0;
-        const mod100 = abs % 100;
-        if (mod100 >= 11 && mod100 <= 14) return titles[2];
-        const mod10 = abs % 10;
-        if (mod10 === 1) return titles[0];
-        if (mod10 >= 2 && mod10 <= 4) return titles[1];
-        return titles[2];
+        return titles[
+          n % 10 === 1 && n % 100 !== 11
+            ? 0
+            : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)
+            ? 1
+            : 2
+        ];
       }
 
-      function getDayLabel(n) {
-        return declOfNum(n, ['День', 'Дня', 'Дней']);
-      }
-
-      function updateTimer() {
+      function getElapsedParts() {
         const now = new Date();
         let diff = now - START_DATE;
         if (diff < 0) diff = 0;
 
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        elDays.textContent = days;
-        elDaysLabel.textContent = getDayLabel(days);
-        elHours.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
-        elMinutes.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
         const seconds = Math.floor((diff / 1000) % 60);
-        elSeconds.textContent = String(seconds).padStart(2, '0');
 
         let targetYear = now.getFullYear();
         let targetMonth = now.getMonth();
@@ -1071,21 +1148,74 @@
         }
         const nextAnniv = new Date(targetYear, targetMonth, ANNIVERSARY_DAY, 0, 0, 0);
         const daysLeft = Math.ceil((nextAnniv - now) / (1000 * 60 * 60 * 24));
+        const nextText = now.getDate() === ANNIVERSARY_DAY
+          ? 'Сегодня ваша мини-годовщина! 🎉'
+          : 'До следующей даты (24 числа): ' + daysLeft + ' ' + declOfNum(daysLeft, ['день', 'дня', 'дней']);
 
-        if (now.getDate() === ANNIVERSARY_DAY) {
-          elNextAnniv.textContent = 'Сегодня ваша мини-годовщина! 🎉';
-        } else {
-          const word = declOfNum(daysLeft, ['день', 'дня', 'дней']);
-          elNextAnniv.textContent = 'До следующей даты (24 числа): ' + daysLeft + ' ' + word;
+        return { days, hours, minutes, seconds, nextText };
+      }
+
+      function updateTimer() {
+        const parts = getElapsedParts();
+        elDays.textContent = String(parts.days);
+        elDaysLabel.textContent = declOfNum(parts.days, ['День', 'Дня', 'Дней']);
+        elHours.textContent = String(parts.hours).padStart(2, '0');
+        elMinutes.textContent = String(parts.minutes).padStart(2, '0');
+        elSeconds.textContent = String(parts.seconds).padStart(2, '0');
+        elNextAnniv.textContent = parts.nextText;
+      }
+
+      function runTimerEntranceAnimation() {
+        if (timerEntranceRafId !== null) {
+          cancelAnimationFrame(timerEntranceRafId);
+          timerEntranceRafId = null;
         }
+        timerEntranceActive = true;
+        const durationMs = 3400;
+        const startTime = performance.now();
+        let lastFrameKey = '';
+
+        function frame(now) {
+          const target = getElapsedParts();
+          const t = Math.min(Math.max((now - startTime) / durationMs, 0), 1);
+          const eased = 1 - Math.pow(1 - t, 5);
+
+          const dVal = t >= 1 ? target.days : Math.round(target.days * eased);
+          const hVal = t >= 1 ? target.hours : Math.round(target.hours * eased);
+          const mVal = t >= 1 ? target.minutes : Math.round(target.minutes * eased);
+          const sVal = t >= 1 ? target.seconds : Math.round(target.seconds * eased);
+
+          const key = dVal + ':' + hVal + ':' + mVal + ':' + sVal;
+          if (key !== lastFrameKey) {
+            lastFrameKey = key;
+            elDays.textContent = String(dVal);
+            elDaysLabel.textContent = declOfNum(dVal, ['День', 'Дня', 'Дней']);
+            elHours.textContent = String(hVal).padStart(2, '0');
+            elMinutes.textContent = String(mVal).padStart(2, '0');
+            elSeconds.textContent = String(sVal).padStart(2, '0');
+            elNextAnniv.textContent = target.nextText;
+          }
+
+          if (t < 1) {
+            timerEntranceRafId = requestAnimationFrame(frame);
+          } else {
+            timerEntranceActive = false;
+            timerEntranceRafId = null;
+            updateTimer();
+          }
+        }
+
+        timerEntranceRafId = requestAnimationFrame(frame);
       }
 
       updateTimer();
-      setInterval(updateTimer, 1000);
+      setInterval(function () {
+        if (!timerEntranceActive) {
+          updateTimer();
+        }
+      }, 1000);
 
-      // =========================================================================
-      // 4. ИНТЕРАКТИВНЫЙ КАЛЕНДАРЬ (СЛАЙД 3)
-      // =========================================================================
+      // 4. Calendar (Slide 3) with 10 photos under photos/
       const calendarGrid = document.getElementById('calendarGrid');
       const monthButtons = Array.from(document.querySelectorAll('.cal-month-btn'));
       const calendarModal = document.getElementById('calendarModal');
@@ -1101,10 +1231,16 @@
 
       const MONTH_NAMES_GEN = { 9: 'октября', 10: 'ноября', 11: 'декабря' };
       const CALENDAR_MEMORIES = {
-        '2026-10-24': { photo: 'image_f98afd.jpg', caption: 'День, с которого началась наша история ❤️' },
-        '2026-10-31': { photo: 'image_f98ac2.jpg', caption: 'Атмосферный Хэллоуин и наша тыква 🎃' },
-        '2026-11-24': { photo: 'image_f987b8.jpg', caption: 'Наш первый месяц вместе ✨' },
-        '2026-12-24': { photo: 'image_f98afd.jpg', caption: 'Два месяца — и столько тепла 💚' }
+        '2026-10-21': { photo: 'photos/2026-10-21.jpg', caption: '21.10.2026 — Игрушки на кровати' },
+        '2026-10-25': { photo: 'photos/2026-10-25.jpg', caption: '25.10.2026 — Селфи вдвоём' },
+        '2026-10-29': { photo: 'photos/2026-10-29.jpg', caption: '29.10.2026 — В магазине у ёлок' },
+        '2026-10-30': { photo: 'photos/2026-10-30.jpg', caption: '30.10.2026 — Тыква в темноте' },
+        '2026-11-05': { photo: 'photos/2026-11-05.jpg', caption: '05.11.2026 — В магазине с выпечкой' },
+        '2026-11-08': { photo: 'photos/2026-11-08.jpg', caption: '08.11.2026 — С цветами и правами' },
+        '2026-11-11': { photo: 'photos/2026-11-11.jpg', caption: '11.11.2026 — Тарелка с макаронами-сердечками' },
+        '2026-11-30': { photo: 'photos/2026-11-30.jpg', caption: '30.11.2026 — С концерта' },
+        '2026-12-03': { photo: 'photos/2026-12-03.jpg', caption: '03.12.2026 — В шарфе под фонарём' },
+        '2026-12-25': { photo: 'photos/2026-12-25.jpg', caption: '25.12.2026 — Фен и волосы' }
       };
 
       function openCalendarDay(year, monthIndex, day) {
@@ -1113,10 +1249,11 @@
         const key = year + '-' + mm + '-' + dd;
         const memory = CALENDAR_MEMORIES[key];
         const dateLabel = day + ' ' + MONTH_NAMES_GEN[monthIndex] + ' ' + year;
+        const expectedPath = memory ? memory.photo : 'photos/' + key + '.jpg';
 
         calModalDate.textContent = dateLabel;
-        calModalFallbackTitle.textContent = 'Фото за ' + dateLabel;
-        calModalFallbackHint.textContent = 'Положи файл: calendar/' + key + '.jpg';
+        calModalFallbackTitle.textContent = memory ? memory.caption : 'Фото за ' + dateLabel;
+        calModalFallbackHint.textContent = 'Файл в превью не найден: ' + expectedPath;
         calModalCaption.textContent = memory ? memory.caption : 'Здесь может быть фото за ' + dateLabel + ' ✨';
 
         calModalImg.classList.add('hidden');
@@ -1130,7 +1267,7 @@
           calModalImg.classList.add('hidden');
           calModalFallback.classList.remove('hidden');
         };
-        calModalImg.src = memory && memory.photo ? memory.photo : 'calendar/' + key + '.jpg';
+        calModalImg.src = expectedPath;
         calendarModal.classList.remove('hidden');
       }
 
@@ -1191,163 +1328,237 @@
 
       renderCalendarMonth(9);
 
-      // =========================================================================
-      // 4.5. iOS SLIDE TO ANSWER -> АНИМИРОВАННАЯ СТАТИСТИКА (СЛАЙД 4)
-      // =========================================================================
-      const callIncomingView = document.getElementById('callIncomingView');
+      // 5. Slide 4: Incoming Call & Call Stats (75% threshold + easeOutQuint)
+      const incomingCallView = document.getElementById('incomingCallView');
       const callStatsView = document.getElementById('callStatsView');
-      const callStatsEyebrow = document.getElementById('callStatsEyebrow');
-      const callStatsTitle = document.getElementById('callStatsTitle');
-      const callStatsMainCard = document.getElementById('callStatsMainCard');
-      const callStatsBreakdownCard = document.getElementById('callStatsBreakdownCard');
-      const callStatsDateNote = document.getElementById('callStatsDateNote');
-      const callStatMinutes = document.getElementById('callStatMinutes');
-      const callStatSeconds = document.getElementById('callStatSeconds');
+      const callToast = document.getElementById('callToast');
       const remindMeBtn = document.getElementById('remindMeBtn');
-      const messageCallBtn = document.getElementById('messageCallBtn');
-      const callActionHint = document.getElementById('callActionHint');
+      const messageBtn = document.getElementById('messageBtn');
+      const replayCallBtn = document.getElementById('replayCallBtn');
+      const trackEl = document.getElementById('slideToAnswerTrack');
+      const labelEl = document.getElementById('slideToAnswerLabel');
+      const thumbEl = document.getElementById('slideToAnswerThumb');
+      const statMinutesEl = document.getElementById('statMinutes');
+      const callSteps = Array.from(document.querySelectorAll('[data-call-step]'));
 
-      const slideTrack = document.getElementById('slideToAnswerTrack');
-      const slideThumb = document.getElementById('slideToAnswerThumb');
-      const slideLabel = document.getElementById('slideToAnswerLabel');
-
-      let dragging = false;
+      let toastTimer = null;
+      let statsTimers = [];
+      let countRafId = null;
+      let dragRafId = null;
+      let isDragging = false;
       let dragStartX = 0;
-      let currentOffsetX = 0;
-      let countUpRafId = null;
+      let currentOffset = 0;
+      let pendingOffset = 0;
+      let maxDragOffset = 1;
 
-      function getMaxSlideOffset() {
-        const trackRect = slideTrack.getBoundingClientRect();
-        const thumbRect = slideThumb.getBoundingClientRect();
-        return Math.max(0, trackRect.width - thumbRect.width - 12);
+      function showCallToast(text) {
+        callToast.textContent = text;
+        callToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          callToast.classList.remove('show');
+        }, 2800);
       }
 
-      function setThumbOffset(px, animateSnap) {
-        const maxOffset = getMaxSlideOffset();
-        const clamped = Math.max(0, Math.min(px, maxOffset));
-        currentOffsetX = clamped;
-        slideThumb.classList.toggle('snapping', Boolean(animateSnap));
-        slideThumb.style.transform = 'translateX(' + clamped + 'px)';
-        const progress = maxOffset > 0 ? clamped / maxOffset : 0;
-        slideLabel.style.opacity = String(Math.max(0, 1 - progress * 1.45));
-        slideTrack.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+      remindMeBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        showCallToast('Напоминание - я тебя люблю!');
+      });
+
+      messageBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        showCallToast('Сообщение отправлено: жду тебя ❤️');
+      });
+
+      function clearCallAnimations() {
+        statsTimers.forEach(function (id) { clearTimeout(id); });
+        statsTimers = [];
+        if (countRafId !== null) {
+          cancelAnimationFrame(countRafId);
+          countRafId = null;
+        }
+        if (dragRafId !== null) {
+          cancelAnimationFrame(dragRafId);
+          dragRafId = null;
+        }
+        callSteps.forEach(function (el) { el.classList.remove('visible'); });
+        statMinutesEl.textContent = '0 мин';
       }
 
-      function animateCallCounters() {
-        if (countUpRafId) cancelAnimationFrame(countUpRafId);
-        const targetMinutes = 2110;
-        const targetSeconds = 4;
-        const duration = 1100;
-        const startTime = performance.now();
-
-        callStatMinutes.textContent = '0';
-        callStatSeconds.textContent = '0';
+      function animateValueEaseOut(el, target, suffix, durationMs) {
+        if (countRafId !== null) {
+          cancelAnimationFrame(countRafId);
+          countRafId = null;
+        }
+        const start = performance.now();
+        let lastDisplayed = -1;
 
         function step(now) {
-          const t = Math.min(1, (now - startTime) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          callStatMinutes.textContent = String(Math.round(targetMinutes * eased));
-          callStatSeconds.textContent = String(Math.round(targetSeconds * eased));
+          const elapsed = now - start;
+          const t = Math.min(Math.max(elapsed / durationMs, 0), 1);
+          const eased = 1 - Math.pow(1 - t, 5);
+          const value = t >= 1 ? target : Math.round(target * eased);
+
+          if (value !== lastDisplayed) {
+            lastDisplayed = value;
+            el.textContent = value + suffix;
+          }
+
           if (t < 1) {
-            countUpRafId = requestAnimationFrame(step);
+            countRafId = requestAnimationFrame(step);
           } else {
-            callStatMinutes.textContent = String(targetMinutes);
-            callStatSeconds.textContent = String(targetSeconds);
+            countRafId = null;
           }
         }
-        countUpRafId = requestAnimationFrame(step);
+        countRafId = requestAnimationFrame(step);
       }
 
-      function acceptCall() {
-        if (callAnswered) return;
-        callAnswered = true;
-        setThumbOffset(getMaxSlideOffset(), true);
-        updateNavVisibility();
-        syncAudioForState();
+      function revealCallStats() {
+        clearCallAnimations();
+        incomingCallView.classList.add('is-fading-out');
 
-        callIncomingView.classList.add('hidden');
-        callStatsView.classList.remove('hidden');
-        callStatsView.classList.add('flex');
-        [callStatsEyebrow, callStatsTitle, callStatsMainCard, callStatsBreakdownCard, callStatsDateNote].forEach(function (el) {
-          el.classList.remove('call-stats-enter', 'call-stats-delay-1', 'call-stats-delay-2', 'call-stats-delay-3');
-          void el.offsetWidth;
-        });
+        statsTimers.push(setTimeout(function () {
+          incomingCallView.classList.add('hidden');
+          incomingCallView.classList.remove('is-fading-out');
+          callStatsView.classList.remove('hidden');
+          callStatsView.classList.add('flex');
+          callStatsView.classList.add('is-fading-out');
 
-        callStatsEyebrow.classList.add('call-stats-enter');
-        callStatsTitle.classList.add('call-stats-enter', 'call-stats-delay-1');
-        callStatsMainCard.classList.add('call-stats-enter', 'call-stats-delay-2');
-        callStatsBreakdownCard.classList.add('call-stats-enter', 'call-stats-delay-3');
-        callStatsDateNote.classList.add('call-stats-enter', 'call-stats-delay-3');
+          requestAnimationFrame(function () {
+            callStatsView.classList.remove('is-fading-out');
+          });
 
-        animateCallCounters();
+          statsTimers.push(setTimeout(function () {
+            callSteps[0].classList.add('visible');
+          }, 120));
+
+          statsTimers.push(setTimeout(function () {
+            callSteps[1].classList.add('visible');
+            animateValueEaseOut(statMinutesEl, 2110, ' мин', 3600);
+          }, 480));
+
+          statsTimers.push(setTimeout(function () {
+            callSteps[2].classList.add('visible');
+          }, 1650));
+
+          statsTimers.push(setTimeout(function () {
+            callSteps[3].classList.add('visible');
+          }, 2350));
+        }, 260));
+      }
+
+      function resetSlideTrack() {
+        currentOffset = 0;
+        pendingOffset = 0;
+        thumbEl.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)';
+        thumbEl.style.transform = 'translate3d(0px, 0, 0)';
+        labelEl.style.opacity = '1';
+        trackEl.setAttribute('aria-valuenow', '0');
+      }
+
+      function getMaxOffset() {
+        const trackRect = trackEl.getBoundingClientRect();
+        const thumbRect = thumbEl.getBoundingClientRect();
+        return Math.max(1, trackRect.width - thumbRect.width - 12);
+      }
+
+      function flushDragFrame() {
+        dragRafId = null;
+        currentOffset = pendingOffset;
+        const ratio = maxDragOffset > 0 ? currentOffset / maxDragOffset : 0;
+        thumbEl.style.transform = 'translate3d(' + currentOffset.toFixed(1) + 'px, 0, 0)';
+        labelEl.style.opacity = String(Math.max(0.08, 1 - ratio * 1.25));
+        trackEl.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+      }
+
+      function setDragOffset(offset, animateSnap) {
+        pendingOffset = Math.max(0, Math.min(offset, maxDragOffset));
+        if (animateSnap) {
+          currentOffset = pendingOffset;
+          const ratio = maxDragOffset > 0 ? currentOffset / maxDragOffset : 0;
+          thumbEl.style.transition = 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)';
+          thumbEl.style.transform = 'translate3d(' + currentOffset.toFixed(1) + 'px, 0, 0)';
+          labelEl.style.opacity = String(Math.max(0.08, 1 - ratio * 1.25));
+          trackEl.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+          return;
+        }
+        if (dragRafId === null) {
+          dragRafId = requestAnimationFrame(flushDragFrame);
+        }
       }
 
       function onPointerDown(clientX) {
         if (callAnswered) return;
-        dragging = true;
-        dragStartX = clientX - currentOffsetX;
-        slideThumb.classList.remove('snapping');
+        maxDragOffset = getMaxOffset();
+        isDragging = true;
+        thumbEl.style.transition = 'none';
+        dragStartX = clientX - currentOffset;
       }
 
       function onPointerMove(clientX) {
-        if (!dragging || callAnswered) return;
-        setThumbOffset(clientX - dragStartX, false);
+        if (!isDragging || callAnswered) return;
+        setDragOffset(clientX - dragStartX, false);
       }
 
       function onPointerUp() {
-        if (!dragging || callAnswered) return;
-        dragging = false;
-        const maxOffset = getMaxSlideOffset();
-        if (maxOffset > 0 && currentOffsetX >= maxOffset * 0.75) {
-          acceptCall();
+        if (!isDragging || callAnswered) return;
+        isDragging = false;
+        if (dragRafId !== null) {
+          cancelAnimationFrame(dragRafId);
+          dragRafId = null;
+          currentOffset = pendingOffset;
+        }
+
+        const ratio = maxDragOffset > 0 ? currentOffset / maxDragOffset : 0;
+
+        if (ratio >= 0.75) {
+          setDragOffset(maxDragOffset, true);
+          callAnswered = true;
+          updateNavBarVisibility();
+          syncAudioForSlide(currentSlide);
+          statsTimers.push(setTimeout(revealCallStats, 260));
         } else {
-          setThumbOffset(0, true);
+          resetSlideTrack();
         }
       }
 
-      slideThumb.addEventListener('mousedown', function (e) {
+      thumbEl.addEventListener('pointerdown', function (e) {
         e.stopPropagation();
+        thumbEl.setPointerCapture(e.pointerId);
         onPointerDown(e.clientX);
       });
-      window.addEventListener('mousemove', function (e) {
+
+      thumbEl.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        e.stopPropagation();
         onPointerMove(e.clientX);
       });
-      window.addEventListener('mouseup', onPointerUp);
 
-      slideThumb.addEventListener('touchstart', function (e) {
+      thumbEl.addEventListener('pointerup', function (e) {
         e.stopPropagation();
-        if (e.touches[0]) onPointerDown(e.touches[0].clientX);
-      }, { passive: true });
-      window.addEventListener('touchmove', function (e) {
-        if (e.touches[0]) onPointerMove(e.touches[0].clientX);
-      }, { passive: true });
-      window.addEventListener('touchend', onPointerUp);
-
-      slideTrack.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (!callAnswered) acceptCall();
+        onPointerUp();
       });
 
-      slideTrack.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
-          e.preventDefault();
-          acceptCall();
-        }
-      });
-
-      remindMeBtn.addEventListener('click', function (e) {
+      thumbEl.addEventListener('pointercancel', function (e) {
         e.stopPropagation();
-        callActionHint.textContent = 'Напомню обнять тебя попозже 💗';
+        onPointerUp();
       });
 
-      messageCallBtn.addEventListener('click', function (e) {
+      replayCallBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        callActionHint.textContent = 'Проведи ползунок вправо, чтобы принять звонок';
+        clearCallAnimations();
+        callAnswered = false;
+        updateNavBarVisibility();
+        callStatsView.classList.add('hidden');
+        callStatsView.classList.remove('flex');
+        callStatsView.classList.remove('is-fading-out');
+        incomingCallView.classList.remove('hidden');
+        incomingCallView.classList.remove('is-fading-out');
+        resetSlideTrack();
+        syncAudioForSlide(currentSlide);
       });
 
-      // =========================================================================
-      // 5. ФЛИП-КАРТОЧКИ (СЛАЙД 5)
-      // =========================================================================
+      // 6. 3D Flip Cards (Slide 5)
       document.querySelectorAll('[data-flip]').forEach(function (card) {
         card.addEventListener('click', function (e) {
           e.stopPropagation();
@@ -1355,9 +1566,7 @@
         });
       });
 
-      // =========================================================================
-      // 6. ПЛАВНАЯ АНИМАЦИЯ «ЦВЕТ ГОДА» (СЛАЙД 6)
-      // =========================================================================
+      // 7. Color of the Year (Slide 6)
       const colorVeilIdle = document.getElementById('colorVeilIdle');
       const colorVeilStepA = document.getElementById('colorVeilStepA');
       const colorVeilStepB = document.getElementById('colorVeilStepB');
@@ -1374,7 +1583,6 @@
         { name: 'Зелёный', bg: 'linear-gradient(155deg, #064e3b 0%, #10b981 60%, #022c22 100%)', dur: 1300 }
       ];
 
-      let colorRevealed = false;
       let colorSpinning = false;
       let useLayerA = true;
 
@@ -1412,6 +1620,7 @@
               colorRevealResult.classList.add('flex');
               colorRevealed = true;
               colorSpinning = false;
+              updateNavBarVisibility();
             }, step.dur + 120);
             return;
           }
@@ -1423,9 +1632,7 @@
         crossfadeNext();
       });
 
-      // =========================================================================
-      // 7. ФИНАЛЬНЫЙ СЮРПРИЗ И ЧЁТКОЕ HIDPI КОНФЕТТИ (СЛАЙД 7)
-      // =========================================================================
+      // 8. Finale Surprise & HiDPI Confetti (Slide 7)
       const surpriseBtn = document.getElementById('surpriseBtn');
       const surpriseModal = document.getElementById('surpriseModal');
       const surpriseModalCard = document.getElementById('surpriseModalCard');
@@ -1508,7 +1715,7 @@
 
       closeSurpriseBtn.addEventListener('click', closeSurpriseModal);
       surpriseModal.addEventListener('click', closeSurpriseModal);
-      surpriseModalCard.addEventListener('click', function (e) { e.stopPropagation(); });
+      showSlide(0);
     })();
   </script>
 </body>
