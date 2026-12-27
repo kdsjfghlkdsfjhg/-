@@ -615,6 +615,30 @@
       background: rgba(255, 255, 255, 0.28);
     }
 
+    .lightbox-date-badge {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: calc(16px + env(safe-area-inset-left));
+      z-index: 1002;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
     .lightbox-img {
       max-width: 100%;
       max-height: 100%;
@@ -1120,7 +1144,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 0;
+      overflow: hidden;
     }
 
     /* Slide 7: Finale */
@@ -1504,9 +1529,11 @@
           <div id="colorRevealResult" class="color-result-wrap hidden">
             <p class="color-result-name">Зелёный</p>
             <div class="glass color-photo-placeholder">
-              <span style="font-size: 38px; margin-bottom: 8px;">🌿</span>
-              <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Место для фото</span>
-              <span style="font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 4px;">Подставим сюда кадр в зелёном вайбе</span>
+              <img
+                src="photos/green.jpg"
+                alt="Зелёный вайб"
+                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+              />
             </div>
           </div>
         </div>
@@ -1554,6 +1581,7 @@
 
   <!-- Full-screen Photo Lightbox (Slide 3, NO captions) -->
   <div id="photoLightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <div id="lightboxDateBadge" class="lightbox-date-badge" aria-live="polite"></div>
     <button id="lightboxCloseBtn" type="button" class="lightbox-close-btn" aria-label="Закрыть">✕</button>
     <img id="lightboxImg" class="lightbox-img hidden" src="" alt="" />
     <div id="lightboxFallback" class="lightbox-fallback hidden">
@@ -1809,6 +1837,7 @@
       const calendarGrid = document.getElementById('calendarGrid');
       const monthButtons = Array.from(document.querySelectorAll('.cal-month-btn'));
       const photoLightbox = document.getElementById('photoLightbox');
+      const lightboxDateBadge = document.getElementById('lightboxDateBadge');
       const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxFallback = document.getElementById('lightboxFallback');
@@ -1830,6 +1859,10 @@
 
       function openPhotoLightbox(dateKey) {
         const photoPath = 'photos/' + dateKey + '.jpg';
+        const dateParts = dateKey.split('-');
+        lightboxDateBadge.textContent = dateParts.length === 3
+          ? dateParts[2] + '.' + dateParts[1] + '.' + dateParts[0]
+          : dateKey;
         lightboxImg.classList.add('hidden');
         lightboxFallback.classList.add('hidden');
         lightboxFallbackPath.textContent = photoPath;
