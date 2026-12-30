@@ -74,6 +74,7 @@
       position: absolute;
       inset: 0;
       opacity: 0;
+      overflow: hidden;
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -81,11 +82,70 @@
       opacity: 1;
     }
 
-    .bg-slide-1 {
+    .bg-slide-1::before,
+    .bg-slide-1::after {
+      content: '';
+      position: absolute;
+      inset: -16%;
+      filter: blur(40px);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .bg-slide-1::before {
+      opacity: 0.72;
+      transform: translate3d(0, 0, 0) scale(1);
+      animation: heroBgDriftA 18s ease-in-out infinite alternate;
       background:
-        radial-gradient(circle at 18% 12%, #ff2e88 0%, transparent 50%),
-        radial-gradient(circle at 86% 88%, #3b28ff 0%, transparent 52%),
-        linear-gradient(155deg, #b81d6d 0%, #3b1054 48%, #15145a 100%);
+        radial-gradient(circle at 26% 24%, rgba(190, 24, 93, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 78% 72%, rgba(126, 34, 206, 0.38) 0%, transparent 50%);
+    }
+
+    .bg-slide-1::after {
+      opacity: 0.52;
+      transform: translate3d(0, 0, 0) scale(1.04);
+      animation: heroBgDriftB 22s ease-in-out infinite alternate;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(219, 39, 119, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 28% 78%, rgba(67, 56, 202, 0.26) 0%, transparent 52%);
+    }
+
+    .bg-slide-1,
+    .bg-slide-5 {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(157, 23, 77, 0.72) 0%, transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(88, 28, 135, 0.7) 0%, transparent 54%),
+        linear-gradient(160deg, #1c0713 0%, #0d0714 100%);
+    }
+
+    @keyframes heroBgDriftA {
+      0% {
+        opacity: 0.54;
+        transform: translate3d(-4%, -3%, 0) scale(1);
+      }
+      50% {
+        opacity: 0.86;
+        transform: translate3d(3%, 4%, 0) scale(1.1);
+      }
+      100% {
+        opacity: 0.62;
+        transform: translate3d(-2%, 5%, 0) scale(1.04);
+      }
+    }
+
+    @keyframes heroBgDriftB {
+      0% {
+        opacity: 0.38;
+        transform: translate3d(4%, 2%, 0) scale(1.06);
+      }
+      50% {
+        opacity: 0.72;
+        transform: translate3d(-4%, -3%, 0) scale(1.14);
+      }
+      100% {
+        opacity: 0.48;
+        transform: translate3d(2%, -5%, 0) scale(1.02);
+      }
     }
 
     .bg-slide-2,
@@ -96,18 +156,18 @@
         linear-gradient(160deg, #071326 0%, #0a0918 100%);
     }
 
+    .bg-slide-map {
+      background:
+        radial-gradient(circle at 50% 30%, rgba(251, 146, 60, 0.28) 0%, transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(190, 24, 93, 0.34) 0%, transparent 56%),
+        linear-gradient(168deg, #1b0f0a 0%, #140b12 52%, #0a0608 100%);
+    }
+
     .bg-slide-4 {
       background:
         radial-gradient(circle at 50% 14%, rgba(36, 86, 65, 0.78) 0%, transparent 50%),
         radial-gradient(circle at 16% 88%, rgba(12, 54, 74, 0.72) 0%, transparent 58%),
         linear-gradient(178deg, #12281f 0%, #0a171b 48%, #040a11 100%);
-    }
-
-    .bg-slide-5 {
-      background:
-        radial-gradient(circle at 22% 18%, rgba(157, 23, 77, 0.72) 0%, transparent 48%),
-        radial-gradient(circle at 82% 80%, rgba(88, 28, 135, 0.7) 0%, transparent 54%),
-        linear-gradient(160deg, #1c0713 0%, #0d0714 100%);
     }
 
     .bg-slide-6 {
@@ -273,6 +333,8 @@
     }
 
     .primary-pill-btn {
+      position: relative;
+      overflow: hidden;
       margin-top: 32px;
       padding: 14px 48px;
       border-radius: 999px;
@@ -284,11 +346,82 @@
       transition: transform 0.16s ease;
     }
 
+    .primary-pill-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -60%;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.18) 25%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(255, 255, 255, 0.18) 75%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      animation: btnGlassShimmer 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnGlassShimmer {
+      0% {
+        left: -65%;
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      38% {
+        left: 125%;
+        opacity: 1;
+      }
+      40%, 100% {
+        left: 125%;
+        opacity: 0;
+      }
+    }
+
     .primary-pill-btn:active {
       transform: scale(0.95);
     }
 
     /* Slide 1 */
+    @keyframes heroBlurIn {
+      0% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translate3d(0, 20px, 0);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .slide[data-slide="0"].active .hero-blur-in {
+      animation: heroBlurIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, filter, transform;
+    }
+
+    .hero-delay-1 { animation-delay: 0.08s; }
+    .hero-delay-2 { animation-delay: 0.22s; }
+    .hero-delay-3 { animation-delay: 0.36s; }
+    .hero-delay-4 { animation-delay: 0.50s; }
+    .hero-delay-5 { animation-delay: 0.66s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-slide-1::before,
+      .bg-slide-1::after,
+      .primary-pill-btn::after,
+      .slide[data-slide="0"].active .hero-blur-in {
+        animation: none !important;
+      }
+    }
+
     .hero-badge {
       border-radius: 999px;
       padding: 8px 20px;
@@ -320,6 +453,40 @@
       font-weight: 900;
       letter-spacing: -0.025em;
       line-height: 1.1;
+    }
+
+    /* Heart container framing the couple's names on Slide 1 */
+    .hero-heart-wrap {
+      position: relative;
+      width: min(290px, 78vw);
+      aspect-ratio: 1 / 0.92;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 18px 40px rgba(190, 24, 93, 0.42));
+    }
+
+    .hero-heart-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-heart-names {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      padding: 0 24px 12px;
+      font-size: clamp(26px, 7.2vw, 35px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
     }
 
     .hero-subtitle {
@@ -359,7 +526,7 @@
       color: rgba(255, 255, 255, 0.65);
     }
 
-    /* Slide 2: Timer */
+    /* Timer */
     .timer-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -445,7 +612,7 @@
       font-weight: 600;
     }
 
-    /* Slide 3: Calendar */
+    /* Calendar */
     .cal-months {
       display: flex;
       align-items: center;
@@ -560,6 +727,328 @@
       gap: 6px;
     }
 
+    /* Map: First Meeting Location */
+    .map-card {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #140c09;
+      border: 1px solid rgba(253, 186, 116, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 42px rgba(0, 0, 0, 0.45);
+      transform-origin: top right;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition:
+        transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      z-index: 4;
+    }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      flex-shrink: 0;
+      overflow: visible;
+      transition: height 0.56s cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .map-layout {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .map-layout.is-expanded .map-card {
+      transform: translate3d(0, -4px, 0) scale(0.32);
+      border-radius: 44px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
+    }
+
+    .map-layout.is-expanded .map-badge-top {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+
+    .map-expanded-note {
+      width: 100%;
+      margin-top: 0;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition:
+        margin-top 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s ease,
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .map-layout.is-expanded .map-expanded-note {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      margin-top: 12px;
+    }
+
+    .map-expanded-note-inner {
+      overflow: hidden;
+    }
+
+    .map-expanded-card {
+      position: relative;
+      padding: 22px 20px;
+      min-height: 124px;
+      border-radius: 24px;
+      border-color: rgba(253, 186, 116, 0.3);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .map-expanded-spacer {
+      float: right;
+      width: 96px;
+      height: 76px;
+      shape-outside: inset(0 round 22px);
+      margin: 0 0 4px 6px;
+    }
+
+    .map-expanded-text {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.96);
+      text-align: left;
+    }
+
+    .map-expanded-spacer {
+      float: right;
+      width: 96px;
+      height: 76px;
+      shape-outside: inset(0 round 22px);
+      margin: 0 0 4px 6px;
+    }
+
+    .map-expanded-text {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .map-layout.is-expanded .map-stage {
+      aspect-ratio: 4 / 3.4;
+      height: auto;
+      margin-bottom: -242px;
+      z-index: 8;
+      overflow: visible;
+    }
+
+    .map-layout.is-expanded .map-card {
+      transform: translate3d(-12px, 24px, 0) scale(0.32);
+      border-radius: 44px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    .map-layout.is-expanded .map-info-card {
+      margin-top: 12px;
+      padding: 14px 16px;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform: scale(1.22);
+      transform-origin: 46% 36%;
+      transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .map-card.is-revealed .map-svg {
+      transform: scale(1);
+    }
+
+    .map-route-line {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      transition: stroke-dashoffset 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .map-card.is-revealed .map-route-line {
+      stroke-dashoffset: 0;
+    }
+
+    .map-pin-wrap {
+      opacity: 0;
+      transform: translate3d(0, -18px, 0) scale(0.7);
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.05s,
+        transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s;
+      transform-origin: 166px 96px;
+    }
+
+    .map-card.is-revealed .map-pin-wrap {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .map-pulse-ring {
+      transform-origin: 166px 96px;
+      opacity: 0;
+    }
+
+    .map-card.is-revealed .map-pulse-ring {
+      animation: mapRadarPulse 2.4s ease-out infinite 1.45s;
+    }
+
+    @keyframes mapRadarPulse {
+      0% {
+        opacity: 0.72;
+        transform: scale(0.45);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(2.6);
+      }
+    }
+
+    .map-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 46% 36%, transparent 40%, rgba(12, 7, 5, 0.64) 100%);
+    }
+
+    .map-badge-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(24, 13, 9, 0.78);
+      border: 1px solid rgba(253, 186, 116, 0.32);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 11px;
+      font-weight: 700;
+      color: #fed7aa;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      z-index: 2;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .map-info-card {
+      width: 100%;
+      margin-top: 14px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      border-color: rgba(253, 186, 116, 0.24);
+      text-align: left;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: margin-top 0.56s cubic-bezier(0.22, 1, 0.36, 1), padding 0.4s ease;
+    }
+
+    .map-info-card.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .map-place-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .map-place-date {
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fdba74;
+    }
+
+    .map-place-note {
+      margin: 8px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .map-note-toggle {
+      margin-top: 14px;
+      width: auto;
+      min-width: 190px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(251, 146, 60, 0.16);
+      border: 1px solid rgba(253, 186, 116, 0.38);
+      color: #fed7aa;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .map-note-toggle:active {
+      transform: scale(0.98);
+      background: rgba(251, 146, 60, 0.22);
+    }
+
+    .map-note-toggle-icon {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .map-note-toggle[aria-expanded="true"] .map-note-toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    .map-note-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease;
+    }
+
+    .map-note-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .map-note-collapse-inner {
+      overflow: hidden;
+    }
+
+    .map-replay-btn {
+      margin-top: 14px;
+      padding: 9px 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
     .legend-dot {
       width: 8px;
       height: 8px;
@@ -575,7 +1064,7 @@
       border: 1px solid rgba(255, 255, 255, 0.6);
     }
 
-    /* Full-screen Lightbox Overlay (Slide 3) */
+    /* Full-screen Lightbox Overlay */
     .lightbox-overlay {
       position: fixed;
       inset: 0;
@@ -587,6 +1076,9 @@
       align-items: center;
       justify-content: center;
       padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .lightbox-close-btn {
@@ -649,6 +1141,8 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
       user-select: none;
       -webkit-user-drag: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      will-change: transform, opacity;
     }
 
     .lightbox-fallback {
@@ -663,9 +1157,11 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       max-width: 300px;
       width: 100%;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      will-change: transform, opacity;
     }
 
-    /* Slide 4: iOS Incoming Call & Stats */
+    /* Slide 5: iOS Incoming Call & Stats */
     .ios-call-shell {
       position: relative;
       display: flex;
@@ -680,18 +1176,18 @@
     .call-toast {
       position: absolute;
       left: 50%;
-      top: 4px;
-      transform: translate3d(-50%, -12px, 0);
+      top: 50%;
+      transform: translate3d(-50%, calc(-50% - 12px), 0);
       z-index: 30;
       width: max-content;
       max-width: calc(100% - 24px);
-      padding: 10px 16px;
+      padding: 12px 18px;
       border-radius: 999px;
       background: rgba(24, 34, 31, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 800;
       color: #ffffff;
       opacity: 0;
       pointer-events: none;
@@ -701,7 +1197,7 @@
 
     .call-toast.show {
       opacity: 1;
-      transform: translate3d(-50%, 0, 0);
+      transform: translate3d(-50%, -50%, 0);
     }
 
     .call-view-panel {
@@ -720,9 +1216,12 @@
 
     .call-view-panel.stats {
       align-items: center;
+      justify-content: center;
       text-align: center;
       padding: 8px 0;
-      gap: 16px;
+      gap: 14px;
+      flex: 1;
+      margin: auto 0;
     }
 
     .call-view-panel.is-fading-out {
@@ -926,10 +1425,49 @@
       transform: translate3d(0, 0, 0);
     }
 
+    .call-hero-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.92);
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+      z-index: 12;
+    }
+
+    .call-hero-stage.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .call-hero-stage.is-docking {
+      opacity: 0;
+      transform: translate3d(0, -110px, 0) scale(0.76);
+      transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .call-hero-number {
+      font-size: clamp(52px, 14vw, 68px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #ffffff;
+    }
+
     .call-emerald-card {
       background: linear-gradient(180deg, rgba(40, 56, 51, 0.72) 0%, rgba(28, 40, 38, 0.84) 100%);
       border: 1px solid rgba(110, 231, 183, 0.26);
-      box-shadow: 0 0 38px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       border-radius: 28px;
       padding: 24px 20px;
       width: 100%;
@@ -965,6 +1503,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
       padding: 14px 16px;
       font-size: 14px;
     }
@@ -987,87 +1526,76 @@
       padding: 6px 16px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       color: rgba(255, 255, 255, 0.8);
     }
 
     .replay-btn {
-      margin-top: 12px;
-      padding: 9px 20px;
-      font-size: 12px;
+      margin-top: 14px;
+      padding: 10px 22px;
+      font-size: 13px;
       font-weight: 700;
     }
 
-    /* Slide 5: 3D Flip Cards */
-    .flip-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+    /* Slide 6: Card Randomizer with motion-blur roll ("1 из ∞ причин почему я тебя люблю") */
+    .randomizer-card {
       width: 100%;
+      min-height: 176px;
       margin-top: 24px;
-    }
-
-    .flip-card {
-      perspective: 1000px;
-      height: 120px;
-      cursor: pointer;
-    }
-
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-
-    .flip-card.flipped .flip-card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .flip-front,
-    .flip-back {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 20px;
+      padding: 28px 22px;
+      border-radius: 26px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 42px rgba(0, 0, 0, 0.36);
+      overflow: hidden;
     }
 
-    .flip-back {
-      transform: rotateY(180deg);
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.45), rgba(107, 33, 168, 0.48));
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
-
-    .flip-num {
-      font-size: 24px;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .flip-tap {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.6);
-    }
-
-    .flip-text {
-      font-size: 12px;
-      font-weight: 700;
+    .randomizer-quote {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
       line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      filter: blur(0px);
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        filter 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: filter, opacity, transform;
     }
 
-    /* Slide 6: Color of the Year */
+    .randomizer-quote.is-blurring-out {
+      filter: blur(9px);
+      opacity: 0.18;
+      transform: translate3d(0, -14px, 0);
+    }
+
+    .randomizer-quote.is-blurring-in {
+      filter: blur(8px);
+      opacity: 0.22;
+      transform: translate3d(0, 14px, 0);
+      transition: none;
+    }
+
+    .randomizer-spin-btn {
+      margin-top: 24px;
+      padding: 15px 40px;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Slide 7: Color of the Year */
     .color-veil {
       position: absolute;
       inset: 0;
@@ -1144,11 +1672,26 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 0;
-      overflow: hidden;
+      padding: 20px;
     }
 
-    /* Slide 7: Finale */
+    .color-eyes-caption {
+      margin: 18px 0 12px;
+      max-width: 300px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 4px 24px rgba(16, 185, 129, 0.32);
+    }
+
+    .color-eyes-accent {
+      color: #a7f3d0;
+      text-shadow: 0 0 22px rgba(167, 243, 208, 0.45);
+    }
+
+    /* Slide 8: Finale */
     .finale-card {
       border-radius: 24px;
       padding: 24px;
@@ -1266,12 +1809,13 @@
     <!-- Background cross-fade layer -->
     <div id="bgLayer" aria-hidden="true">
       <div class="bg-layer-plane bg-slide-1 active" data-bg="0"></div>
-      <div class="bg-layer-plane bg-slide-2" data-bg="1"></div>
-      <div class="bg-layer-plane bg-slide-3" data-bg="2"></div>
-      <div class="bg-layer-plane bg-slide-4" data-bg="3"></div>
-      <div class="bg-layer-plane bg-slide-5" data-bg="4"></div>
-      <div class="bg-layer-plane bg-slide-6" data-bg="5"></div>
-      <div class="bg-layer-plane bg-slide-7" data-bg="6"></div>
+      <div class="bg-layer-plane bg-slide-map" data-bg="1"></div>
+      <div class="bg-layer-plane bg-slide-2" data-bg="2"></div>
+      <div class="bg-layer-plane bg-slide-3" data-bg="3"></div>
+      <div class="bg-layer-plane bg-slide-4" data-bg="4"></div>
+      <div class="bg-layer-plane bg-slide-5" data-bg="5"></div>
+      <div class="bg-layer-plane bg-slide-6" data-bg="6"></div>
+      <div class="bg-layer-plane bg-slide-7" data-bg="7"></div>
     </div>
 
     <!-- Top progress bar & audio toggle -->
@@ -1296,19 +1840,128 @@
       <!-- Slide 1: Intro -->
       <section class="slide active" data-slide="0">
         <div class="slide-center">
-          <div class="anim-up glass hero-badge">С НОВЫМ 2027 ГОДОМ 🎄</div>
-          <div class="anim-up delay-1 glass hero-icon-box" role="img" aria-label="Сердце в огне">❤️‍🔥</div>
-          <h1 class="anim-up delay-2 hero-title">Егор и София</h1>
-          <p class="anim-up delay-2 hero-subtitle">Итоги нашего 2026 года ✨</p>
-          <p class="anim-up delay-3 hero-hint">Включай звук — так атмосфернее</p>
-          <button id="startBtn" type="button" class="anim-up delay-3 primary-pill-btn">Открыть</button>
+          <div class="hero-blur-in hero-delay-1 glass hero-badge">С НОВЫМ 2027 ГОДОМ 🎄</div>
+          <div class="hero-blur-in hero-delay-2 hero-heart-wrap" aria-label="Егор и София">
+            <svg class="hero-heart-svg" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M120 206C120 206 20 144 20 74C20 41 46 18 76 18C96 18 112 29 120 45C128 29 144 18 164 18C194 18 220 41 220 74C220 144 120 206 120 206Z"
+                fill="rgba(255, 255, 255, 0.14)"
+                stroke="rgba(255, 255, 255, 0.36)"
+                stroke-width="2.5"
+              />
+            </svg>
+            <h1 class="hero-heart-names">Егор и София</h1>
+          </div>
+          <p class="hero-blur-in hero-delay-4 hero-hint">Включай звук — так атмосфернее</p>
+          <button id="startBtn" type="button" class="hero-blur-in hero-delay-5 primary-pill-btn">Открыть</button>
         </div>
       </section>
 
-      <!-- Slide 2: Live Timer -->
+      <!-- Slide 2 (was Slide 4): Map (First Meeting Place) -->
       <section class="slide" data-slide="1">
         <div class="slide-center">
-          <span class="anim-up eyebrow" style="color: #67e8f9;">Счётчик в реальном времени</span>
+          <span class="anim-up eyebrow" style="color: #fdba74;">Точка отсчёта</span>
+          <h2 class="anim-up delay-1 slide-title">Где всё началось</h2>
+
+          <div id="mapLayout" class="map-layout">
+            <div class="map-stage">
+              <div id="mapCard" class="map-card">
+                <div class="map-badge-top">02 сентября 2024</div>
+                <svg class="map-svg" viewBox="0 0 360 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Карта места первой встречи: г. Брянск, ул. Бежицкая, д. 8">
+                  <g stroke="rgba(255, 237, 213, 0.08)" stroke-width="1">
+                    <path d="M0 45H360M0 95H360M0 145H360M0 195H360M0 245H360" />
+                    <path d="M60 0V270M120 0V270M180 0V270M240 0V270M300 0V270" />
+                  </g>
+
+                  <!-- Green park / lawn areas matching the screenshot -->
+                  <path d="M0 0H120L80 65L25 20L0 0Z" fill="rgba(217, 119, 6, 0.14)" />
+                  <path d="M98 42L146 92L134 114L86 64Z" fill="rgba(217, 119, 6, 0.12)" />
+                  <path d="M126 118L178 156L164 188L116 142Z" fill="rgba(217, 119, 6, 0.14)" />
+                  <path d="M276 0H360V108L304 54Z" fill="rgba(217, 119, 6, 0.14)" />
+                  <path d="M262 184L312 224L290 270H218Z" fill="rgba(217, 119, 6, 0.08)" />
+
+                  <!-- Football field -->
+                  <g transform="rotate(42 226 98)">
+                    <rect x="196" y="74" width="60" height="46" rx="4" fill="rgba(245, 158, 11, 0.16)" stroke="rgba(251, 191, 36, 0.34)" stroke-width="1.2" />
+                    <line x1="226" y1="74" x2="226" y2="120" stroke="rgba(254, 215, 170, 0.28)" stroke-width="1" />
+                    <circle cx="226" cy="97" r="6" stroke="rgba(254, 215, 170, 0.28)" stroke-width="1" />
+                  </g>
+
+                  <!-- Buildings matching the screenshot layout -->
+                  <!-- Building 12 -->
+                  <polygon points="96,12 138,48 112,76 70,40" fill="rgba(214, 211, 209, 0.14)" stroke="rgba(255, 237, 213, 0.2)" stroke-width="1" />
+                  <!-- Building 8k1 -->
+                  <polygon points="244,20 282,58 260,80 222,42" fill="rgba(214, 211, 209, 0.18)" stroke="rgba(255, 237, 213, 0.24)" stroke-width="1" />
+                  <!-- Building 8 (РЭУ им. Г.В. Плеханова, филиал) -->
+                  <polygon points="154,66 198,108 178,128 134,86" fill="rgba(249, 115, 22, 0.34)" stroke="rgba(253, 186, 116, 0.72)" stroke-width="1.4" />
+                  <!-- Академия здоровья -->
+                  <polygon points="200,136 226,162 204,184 178,158" fill="rgba(244, 63, 94, 0.18)" stroke="rgba(251, 113, 133, 0.3)" stroke-width="1" />
+                  <!-- БТТ -->
+                  <polygon points="274,126 322,174 282,216 234,168" fill="rgba(214, 211, 209, 0.14)" stroke="rgba(255, 237, 213, 0.18)" stroke-width="1" />
+                  <!-- Left side building 1k4 -->
+                  <polygon points="24,142 136,246 112,272 0,168" fill="rgba(214, 211, 209, 0.12)" stroke="rgba(255, 237, 213, 0.16)" stroke-width="1" />
+
+                  <!-- Main road: ул. Бежицкая (diagonal top-left to bottom-right) -->
+                  <line x1="8" y1="8" x2="236" y2="274" stroke="rgba(168, 162, 158, 0.3)" stroke-width="18" stroke-linecap="round" />
+                  <line x1="8" y1="8" x2="236" y2="274" stroke="rgba(254, 215, 170, 0.36)" stroke-width="1.5" stroke-dasharray="8 8" />
+
+                  <!-- Minor side paths -->
+                  <path d="M108 124L154 88" stroke="rgba(255, 237, 213, 0.18)" stroke-width="3" stroke-linecap="round" />
+                  <path d="M148 168L268 62" stroke="rgba(255, 237, 213, 0.16)" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M196 226L302 126" stroke="rgba(255, 237, 213, 0.16)" stroke-width="2.5" stroke-linecap="round" />
+
+                  <!-- Subtle street & landmark labels -->
+                  <text x="116" y="156" transform="rotate(49 116 156)" fill="rgba(255, 237, 213, 0.56)" font-size="8.5" font-weight="700" letter-spacing="0.08em">БЕЖИЦКАЯ УЛ.</text>
+                  <text x="206" y="102" fill="rgba(253, 230, 138, 0.62)" font-size="6.8" font-weight="600" text-anchor="middle">Футбольное поле</text>
+                  <text x="166" y="114" fill="rgba(255, 247, 237, 0.92)" font-size="6.8" font-weight="800" text-anchor="middle">РЭУ</text>
+                  <text x="252" y="54" fill="rgba(255, 237, 213, 0.52)" font-size="6.5" font-weight="600" text-anchor="middle">8к1</text>
+
+                  <!-- Animated route path leading along Бежицкая ул. directly to РЭУ -->
+                  <path class="map-route-line" d="M44 50L118 136L166 96" stroke="#fb923c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="44" cy="50" r="4" fill="#fdba74" opacity="0.95" />
+
+                  <!-- Radar pulse directly on РЭУ -->
+                  <circle class="map-pulse-ring" cx="166" cy="96" r="18" fill="rgba(251, 146, 60, 0.35)" stroke="#fdba74" stroke-width="1.5" />
+
+                  <!-- Pin marker directly on РЭУ -->
+                  <g class="map-pin-wrap">
+                    <circle cx="166" cy="96" r="6" fill="#ea580c" stroke="#ffffff" stroke-width="2" />
+                    <path d="M166 90C156 78 151 70 151 62C151 53.7 157.7 47 166 47C174.3 47 181 53.7 181 62C181 70 176 78 166 90Z" fill="#fb923c" stroke="#ffffff" stroke-width="2" />
+                    <circle cx="166" cy="62" r="5" fill="#ffffff" />
+                  </g>
+                </svg>
+                <div class="map-vignette"></div>
+              </div>
+            </div>
+
+            <div id="mapExpandedNote" class="map-expanded-note" aria-hidden="true">
+              <div class="map-expanded-note-inner">
+                <div class="glass map-expanded-card">
+                  <div class="map-expanded-spacer" aria-hidden="true"></div>
+                  <p class="map-expanded-text">
+                    В этот день и в этом месте мы впервые с тобой встретились. Это была просто случайность, наши пути пересеклись здесь просто потому, что так вышло. Мы совсем не знали друг друга, и, скорее всего, даже не заговорили в тот день. Но смотри, куда спустя время это привело сегодня. Я очень счастлив, что эта случайность случилась именно с нами. Я тебя люблю!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div id="mapInfoCard" class="glass map-info-card">
+              <h3 class="map-place-title">📍 г. Брянск, ул. Бежицкая, д. 8</h3>
+              <p class="map-place-date">02 сентября 2024 • Первая встреча</p>
+            </div>
+
+            <button id="mapNoteToggleBtn" type="button" class="anim-up delay-3 map-note-toggle" aria-expanded="false" aria-controls="mapExpandedNote">
+              <span id="mapNoteToggleText">Читать далее</span>
+              <span class="map-note-toggle-icon" aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3 (was Slide 4): Live Timer -->
+      <section class="slide" data-slide="2">
+        <div class="slide-center">
+          <span class="anim-up eyebrow" style="color: rgba(165, 243, 252, 0.55);">Счётчик в реальном времени</span>
           <h2 class="anim-up delay-1 slide-title">Мы вместе уже</h2>
 
           <div class="anim-up delay-2 timer-grid">
@@ -1345,8 +1998,8 @@
         </div>
       </section>
 
-      <!-- Slide 3: Interactive Photo Calendar -->
-      <section class="slide" data-slide="2">
+      <!-- Slide 4 (was Slide 3): Interactive Photo Calendar -->
+      <section class="slide" data-slide="3">
         <div class="slide-center">
           <span class="anim-up eyebrow" style="color: #a5b4fc;">Интерактив</span>
           <h2 class="anim-up delay-1 slide-title">Наш календарь</h2>
@@ -1371,149 +2024,112 @@
         </div>
       </section>
 
-      <!-- Slide 4: iOS Incoming Call & Call Stats -->
-      <section class="slide" data-slide="3">
+      <!-- Slide 5: iOS Incoming Call & Call Stats -->
+      <section class="slide" data-slide="4">
         <div class="ios-call-shell">
-          <div id="callToast" class="call-toast" role="status" aria-live="polite">
-            Напоминание - я тебя люблю!
-          </div>
+          <div id="callToast" class="call-toast" role="status" aria-live="polite"></div>
 
-          <!-- Incoming Call View -->
+          <!-- Incoming call screen -->
           <div id="incomingCallView" class="call-view-panel incoming">
             <div class="call-header">
-              <span class="call-kicker">входящий вызов</span>
-              <div class="ios-avatar-ring">E</div>
-              <h2 class="caller-name">Eгоооооооооr</h2>
+              <div class="call-kicker">Входящий вызов</div>
+              <div class="ios-avatar-ring" aria-hidden="true">Е</div>
+              <h2 class="caller-name">Егоооооооооr</h2>
               <p class="caller-label">мобильный</p>
             </div>
 
             <div class="call-controls">
               <div class="call-quick-actions">
-                <button id="remindMeBtn" type="button" class="call-action-wrap">
-                  <span class="ios-action-btn" aria-hidden="true">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <circle cx="12" cy="13" r="8" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 1.5M5 3L2 6M22 6l-3-3" />
+                <div class="call-action-wrap">
+                  <button id="remindMeBtn" type="button" class="ios-action-btn" aria-label="Напомнить">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 7v5l3 2"></path>
                     </svg>
-                  </span>
-                  <span>Remind Me</span>
-                </button>
-
-                <button id="messageBtn" type="button" class="call-action-wrap">
-                  <span class="ios-action-btn" aria-hidden="true">
-                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.07 2.76 5.51-.18 1.48-.82 2.86-1.85 3.93a.5.5 0 00.46.84c2.12-.29 4.09-1.08 5.65-2.16.95.24 1.95.38 2.98.38 5.52 0 10-3.58 10-8s-4.48-8-10-8z" />
+                  </button>
+                  <span>Напомнить</span>
+                </div>
+                <div class="call-action-wrap">
+                  <button id="messageBtn" type="button" class="ios-action-btn" aria-label="Сообщение">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                     </svg>
-                  </span>
-                  <span>Message</span>
-                </button>
+                  </button>
+                  <span>Сообщение</span>
+                </div>
               </div>
 
-              <div id="slideToAnswerTrack" class="slide-to-answer-track" role="slider" aria-label="slide to answer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="slideToAnswerTrack" class="slide-to-answer-track" role="slider" aria-label="Ответить на звонок" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div id="slideToAnswerLabel" class="slide-to-answer-label">
-                  <span class="slide-to-answer-text">slide to answer</span>
+                  <span class="slide-to-answer-text">Ответить</span>
                 </div>
-                <div id="slideToAnswerThumb" class="slide-to-answer-thumb">
-                  <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.24 1.01l-2.2 2.2z" />
+                <div id="slideToAnswerThumb" class="slide-to-answer-thumb" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"></path>
                   </svg>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Call Stats View -->
+          <!-- Hero centered counter stage (Phase 1 after answering) -->
+          <div id="callHeroStage" class="call-hero-stage hidden" aria-hidden="true">
+            <div id="heroStatMinutes" class="call-hero-number">0 мин</div>
+          </div>
+
+          <!-- Call stats screen (Phase 2) -->
           <div id="callStatsView" class="call-view-panel stats hidden">
             <div class="call-stat-reveal" data-call-step="0">
-              <span class="eyebrow" style="color: #6ee7b7;">РАЗГОВАРИВАЛИ ДАЖЕ КОГДА НЕ РЯДОМ</span>
-              <h2 class="slide-title">Мы проговорили</h2>
+              <span class="eyebrow" style="color: #6ee7b7; margin-bottom: 4px;">Разговаривали даже когда не рядом</span>
+              <h2 class="slide-title" style="font-size: 26px;">Мы наговорили</h2>
             </div>
 
-            <div class="call-stat-reveal call-emerald-card" data-call-step="1">
-              <div id="statMinutes" class="stat-minutes">0 мин</div>
-              <div class="stat-pill">это больше 35-ти часов!)</div>
-            </div>
-
-            <div class="call-stat-reveal call-breakdown-card" data-call-step="2">
-              <div class="breakdown-row">
-                <span class="breakdown-label">По телефону</span>
-                <span class="breakdown-value">649 мин 34 сек</span>
+            <div class="call-stat-reveal" data-call-step="1">
+              <div class="call-emerald-card">
+                <div id="statMinutes" class="stat-minutes">0 мин</div>
+                <div class="stat-pill">35 ч 10 мин вместе на связи</div>
               </div>
-              <div class="breakdown-row">
-                <span class="breakdown-label">По телеграму</span>
-                <span class="breakdown-value">1460 мин 30 сек</span>
+            </div>
+
+            <div class="call-stat-reveal" data-call-step="2">
+              <div class="call-breakdown-card">
+                <div class="breakdown-row">
+                  <span class="breakdown-label">По телефону</span>
+                  <span class="breakdown-value"></span>
+                </div>
+                <div class="breakdown-row">
+                  <span class="breakdown-label">По телеграм</span>
+                  <span class="breakdown-value"></span>
+                </div>
               </div>
             </div>
 
             <div class="call-stat-reveal" data-call-step="3">
-              <div class="call-since-pill">Данные с 24.10.2026</div>
-              <button id="replayCallBtn" type="button" class="liquid-glass-btn replay-btn">Показать звонок ещё раз</button>
+              <div class="call-since-pill">С 24 октября 2026</div>
+              <button id="replayCallBtn" type="button" class="liquid-glass-btn replay-btn">Повторить звонок</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Slide 5: 3D Flip Cards -->
-      <section class="slide" data-slide="4">
+      <!-- Slide 6: Randomizer ("1 из ∞ причин почему я тебя люблю") -->
+      <section class="slide" data-slide="5">
         <div class="slide-center">
-          <span class="anim-up eyebrow" style="color: #fecdd3;">Интерактив</span>
-          <h2 class="anim-up delay-1 slide-title">Почему ты лучшая</h2>
-          <p class="anim-up delay-2 slide-subtitle">Нажми на каждую карточку, чтобы перевернуть</p>
+          <span class="anim-up eyebrow" style="color: #fecdd3;">библиотека причин</span>
+          <h2 class="anim-up delay-1 slide-title">1 из ∞ причин почему я тебя люблю</h2>
 
-          <div class="anim-up delay-3 flip-grid">
-            <div class="flip-card" data-flip>
-              <div class="flip-card-inner">
-                <div class="flip-front glass">
-                  <span class="flip-num">01</span>
-                  <span class="flip-tap">Тапни</span>
-                </div>
-                <div class="flip-back">
-                  <span class="flip-text">За твою поддержку и помощь</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="flip-card" data-flip>
-              <div class="flip-card-inner">
-                <div class="flip-front glass">
-                  <span class="flip-num">02</span>
-                  <span class="flip-tap">Тапни</span>
-                </div>
-                <div class="flip-back">
-                  <span class="flip-text">За наш уют и смех без повода</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="flip-card" data-flip>
-              <div class="flip-card-inner">
-                <div class="flip-front glass">
-                  <span class="flip-num">03</span>
-                  <span class="flip-tap">Тапни</span>
-                </div>
-                <div class="flip-back">
-                  <span class="flip-text">За то, что ты всегда рядом</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="flip-card" data-flip>
-              <div class="flip-card-inner">
-                <div class="flip-front glass">
-                  <span class="flip-num">04</span>
-                  <span class="flip-tap">Тапни</span>
-                </div>
-                <div class="flip-back">
-                  <span class="flip-text">За то, что ты — это ты ❤️</span>
-                </div>
-              </div>
-            </div>
+          <div id="randomizerCard" class="anim-up delay-2 glass randomizer-card" aria-live="polite">
+            <p id="randomizerQuote" class="randomizer-quote">За твой милый голос</p>
           </div>
+
+          <button id="randomizerSpinBtn" type="button" class="anim-up delay-3 liquid-glass-btn randomizer-spin-btn">
+            <span>Крутить</span>
+          </button>
         </div>
       </section>
 
-      <!-- Slide 6: Color of the Year -->
-      <section class="slide" id="colorYearSlide" data-slide="5">
+      <!-- Slide 7: Color of the Year -->
+      <section class="slide" id="colorYearSlide" data-slide="6">
         <div id="colorVeilIdle" class="color-veil idle-glow"></div>
         <div id="colorVeilStepA" class="color-veil step-layer"></div>
         <div id="colorVeilStepB" class="color-veil step-layer"></div>
@@ -1529,27 +2145,28 @@
           <div id="colorRevealResult" class="color-result-wrap hidden">
             <p class="color-result-name">Зелёный</p>
             <div class="glass color-photo-placeholder">
-              <img
-                src="photos/green.jpg"
-                alt="Зелёный вайб"
-                style="width: 100%; height: 100%; object-fit: cover; display: block;"
-              />
+              <span style="font-size: 38px; margin-bottom: 8px;">🌿</span>
+              <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Место для фото</span>
+              <span style="font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 4px;">Подставим сюда кадр в зелёном вайбе</span>
             </div>
+            <p class="color-eyes-caption">
+              Я очень люблю <span class="color-eyes-accent">твои глаза</span>, готов смотреть в них вечность
+            </p>
           </div>
         </div>
       </section>
 
-      <!-- Slide 7: Finale & Surprise -->
-      <section class="slide" data-slide="6">
+      <!-- Slide 8: Finale & Surprise -->
+      <section class="slide" data-slide="7">
         <div class="slide-center">
-          <span class="anim-up eyebrow" style="color: #fcd34d;">ФИНАЛ • 2027</span>
+          <span class="anim-up eyebrow" style="color: #fcd34d;">ФИНАЛ</span>
           <h2 class="anim-up delay-1 slide-title">Спасибо за этот 2026 год</h2>
 
           <div class="anim-up delay-2 glass finale-card">
             <p class="finale-text">
               Солнышко, спасибо тебе большое за этот год. Ты сделала его особенным. Ты - моя самая главная причина улыбаться. Я хочу, чтобы следующий год подарил нам еще больше хороших моментов вместе. Я тебя люблю, лап!
             </p>
-            <p class="finale-sign">— Твой Егор 💗</p>
+            <p class="finale-sign">— Твой Егор ❤️</p>
           </div>
 
           <button id="surpriseBtn" type="button" class="anim-up delay-3 liquid-glass-btn surprise-btn">Открыть сюрприз 🎁</button>
@@ -1579,7 +2196,7 @@
     </div>
   </div>
 
-  <!-- Full-screen Photo Lightbox (Slide 3, NO captions) -->
+  <!-- Full-screen Photo Lightbox (NO captions) -->
   <div id="photoLightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Просмотр фото">
     <div id="lightboxDateBadge" class="lightbox-date-badge" aria-live="polite"></div>
     <button id="lightboxCloseBtn" type="button" class="lightbox-close-btn" aria-label="Закрыть">✕</button>
@@ -1612,7 +2229,14 @@
       let audioEnabled = false;
       let callAnswered = false;
       let colorRevealed = false;
-      let timerEntrancePlayed = false;
+      let lastReasonIndex = 0;
+      let hasSpunOnce = false;
+      let idleBlurTimer = null;
+      let idleStepTimer = null;
+      let idleBlurIndex = 0;
+      let spinTimers = [];
+      let isSpinning = false;
+      const shownReasonIndices = new Set();
 
       const progressFills = slides.map(function () {
         const track = document.createElement('div');
@@ -1625,8 +2249,8 @@
       });
 
       function updateNavBarVisibility() {
-        const hideForIncomingCall = currentSlide === 3 && !callAnswered;
-        const hideForColorReveal = currentSlide === 5 && !colorRevealed;
+        const hideForIncomingCall = currentSlide === 4 && !callAnswered;
+        const hideForColorReveal = currentSlide === 6 && !colorRevealed;
         navBar.style.display = (currentSlide === 0 || hideForIncomingCall || hideForColorReveal) ? 'none' : 'flex';
       }
 
@@ -1652,11 +2276,8 @@
         nextBtn.disabled = currentSlide === slides.length - 1;
         slideCounter.textContent = (currentSlide + 1) + ' / ' + slides.length;
 
-        if (currentSlide === 1 && !timerEntrancePlayed) {
-          timerEntrancePlayed = true;
-          runTimerEntranceAnimation();
-        }
-
+        syncMapForSlide(currentSlide);
+        syncRandomizerForSlide(currentSlide);
         syncAudioForSlide(currentSlide);
       }
 
@@ -1693,7 +2314,7 @@
       }
 
       function syncAudioForSlide(slideIndex) {
-        const shouldRing = audioEnabled && slideIndex === 3 && !callAnswered;
+        const shouldRing = audioEnabled && slideIndex === 4 && !callAnswered;
         const shouldPlayTrack = audioEnabled && !shouldRing;
 
         if (shouldRing) {
@@ -1724,16 +2345,13 @@
         syncAudioForSlide(currentSlide);
       });
 
-      // 3. Live Timer (Slide 2) with easeOutQuint deceleration entrance (~3.4s)
+      // 3. Live Timer (Slide 4)
       const elDays = document.getElementById('timerDays');
       const elDaysLabel = document.getElementById('timerDaysLabel');
       const elHours = document.getElementById('timerHours');
       const elMinutes = document.getElementById('timerMinutes');
       const elSeconds = document.getElementById('timerSeconds');
       const elNextAnniv = document.getElementById('nextAnniversaryText');
-
-      let timerEntranceActive = false;
-      let timerEntranceRafId = null;
 
       function declOfNum(n, titles) {
         return titles[
@@ -1783,55 +2401,8 @@
         elNextAnniv.textContent = parts.nextText;
       }
 
-      function runTimerEntranceAnimation() {
-        if (timerEntranceRafId !== null) {
-          cancelAnimationFrame(timerEntranceRafId);
-          timerEntranceRafId = null;
-        }
-        timerEntranceActive = true;
-        const durationMs = 3400;
-        const startTime = performance.now();
-        let lastFrameKey = '';
-
-        function frame(now) {
-          const target = getElapsedParts();
-          const t = Math.min(Math.max((now - startTime) / durationMs, 0), 1);
-          const eased = 1 - Math.pow(1 - t, 5);
-
-          const dVal = t >= 1 ? target.days : Math.round(target.days * eased);
-          const hVal = t >= 1 ? target.hours : Math.round(target.hours * eased);
-          const mVal = t >= 1 ? target.minutes : Math.round(target.minutes * eased);
-          const sVal = t >= 1 ? target.seconds : Math.round(target.seconds * eased);
-
-          const key = dVal + ':' + hVal + ':' + mVal + ':' + sVal;
-          if (key !== lastFrameKey) {
-            lastFrameKey = key;
-            elDays.textContent = String(dVal);
-            elDaysLabel.textContent = declOfNum(dVal, ['День', 'Дня', 'Дней']);
-            elHours.textContent = String(hVal).padStart(2, '0');
-            elMinutes.textContent = String(mVal).padStart(2, '0');
-            elSeconds.textContent = String(sVal).padStart(2, '0');
-            elNextAnniv.textContent = target.nextText;
-          }
-
-          if (t < 1) {
-            timerEntranceRafId = requestAnimationFrame(frame);
-          } else {
-            timerEntranceActive = false;
-            timerEntranceRafId = null;
-            updateTimer();
-          }
-        }
-
-        timerEntranceRafId = requestAnimationFrame(frame);
-      }
-
       updateTimer();
-      setInterval(function () {
-        if (!timerEntranceActive) {
-          updateTimer();
-        }
-      }, 1000);
+      setInterval(updateTimer, 1000);
 
       // 4. Calendar (Slide 3) with 11 highlighted photos & full-screen lightbox (no captions)
       const calendarGrid = document.getElementById('calendarGrid');
@@ -1847,22 +2418,54 @@
         '2026-10-21',
         '2026-10-25',
         '2026-10-29',
-        '2026-10-30',
         '2026-11-05',
         '2026-11-08',
         '2026-11-11',
+        '2026-11-12',
+        '2026-11-24',
         '2026-11-30',
         '2026-12-03',
+        '2026-12-20',
         '2026-12-21',
-        '2026-12-25'
+        '2026-12-24',
+        '2026-12-25',
+        '2026-12-27',
+        '2026-12-28'
       ]);
 
+      const SORTED_HIGHLIGHTED_DATES = Array.from(HIGHLIGHTED_DATES).sort();
+      let activeLightboxDateKey = null;
+      let lightboxPointerId = null;
+      let lightboxSwipeStartX = null;
+      let lightboxSwipeStartY = null;
+      let lightboxDragDx = 0;
+      let lightboxDidDrag = false;
+
+      function getLightboxMediaTarget() {
+        if (lightboxImg && !lightboxImg.classList.contains('hidden')) return lightboxImg;
+        if (lightboxFallback && !lightboxFallback.classList.contains('hidden')) return lightboxFallback;
+        return null;
+      }
+
+      function resetLightboxDragTransform(animate) {
+        [lightboxImg, lightboxFallback].forEach(function (el) {
+          if (!el) return;
+          el.style.transition = animate
+            ? 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease'
+            : 'none';
+          el.style.transform = 'translate3d(0px, 0px, 0px)';
+          el.style.opacity = '1';
+        });
+      }
+
       function openPhotoLightbox(dateKey) {
+        activeLightboxDateKey = dateKey;
         const photoPath = 'photos/' + dateKey + '.jpg';
         const dateParts = dateKey.split('-');
         lightboxDateBadge.textContent = dateParts.length === 3
           ? dateParts[2] + '.' + dateParts[1] + '.' + dateParts[0]
           : dateKey;
+        resetLightboxDragTransform(false);
         lightboxImg.classList.add('hidden');
         lightboxFallback.classList.add('hidden');
         lightboxFallbackPath.textContent = photoPath;
@@ -1870,24 +2473,139 @@
         lightboxImg.onload = function () {
           lightboxFallback.classList.add('hidden');
           lightboxImg.classList.remove('hidden');
+          resetLightboxDragTransform(false);
         };
         lightboxImg.onerror = function () {
           lightboxImg.classList.add('hidden');
           lightboxFallback.classList.remove('hidden');
+          resetLightboxDragTransform(false);
         };
 
         lightboxImg.src = photoPath;
         photoLightbox.classList.remove('hidden');
       }
 
+      function stepPhotoLightbox(direction) {
+        if (SORTED_HIGHLIGHTED_DATES.length === 0) return;
+        if (!activeLightboxDateKey) {
+          openPhotoLightbox(SORTED_HIGHLIGHTED_DATES[0]);
+          return;
+        }
+        const currentIdx = SORTED_HIGHLIGHTED_DATES.indexOf(activeLightboxDateKey);
+        if (currentIdx !== -1) {
+          const nextIdx = (currentIdx + direction + SORTED_HIGHLIGHTED_DATES.length) % SORTED_HIGHLIGHTED_DATES.length;
+          openPhotoLightbox(SORTED_HIGHLIGHTED_DATES[nextIdx]);
+          return;
+        }
+        // If opened on a non-highlighted day, jump to the nearest highlighted date in the swipe direction
+        const target = direction > 0
+          ? SORTED_HIGHLIGHTED_DATES.find(function (d) { return d > activeLightboxDateKey; }) || SORTED_HIGHLIGHTED_DATES[0]
+          : (function () {
+              for (let i = SORTED_HIGHLIGHTED_DATES.length - 1; i >= 0; i--) {
+                if (SORTED_HIGHLIGHTED_DATES[i] < activeLightboxDateKey) return SORTED_HIGHLIGHTED_DATES[i];
+              }
+              return SORTED_HIGHLIGHTED_DATES[SORTED_HIGHLIGHTED_DATES.length - 1];
+            })();
+        openPhotoLightbox(target);
+      }
+
       function closePhotoLightbox(e) {
         if (e) e.stopPropagation();
+        lightboxPointerId = null;
+        lightboxSwipeStartX = null;
+        lightboxSwipeStartY = null;
+        lightboxDragDx = 0;
+        lightboxDidDrag = false;
+        resetLightboxDragTransform(false);
         photoLightbox.classList.add('hidden');
       }
 
       lightboxCloseBtn.addEventListener('click', closePhotoLightbox);
-      photoLightbox.addEventListener('click', function (e) {
-        if (e.target === photoLightbox) {
+      photoLightbox.addEventListener('pointerdown', function (e) {
+        if (photoLightbox.classList.contains('hidden')) return;
+        if (e.target === lightboxCloseBtn || lightboxCloseBtn.contains(e.target)) return;
+        lightboxPointerId = e.pointerId;
+        lightboxSwipeStartX = e.clientX;
+        lightboxSwipeStartY = e.clientY;
+        lightboxDragDx = 0;
+        lightboxDidDrag = false;
+        try {
+          photoLightbox.setPointerCapture(e.pointerId);
+        } catch (_) {}
+        const mediaEl = getLightboxMediaTarget();
+        if (mediaEl) {
+          mediaEl.style.transition = 'none';
+        }
+      });
+      photoLightbox.addEventListener('pointermove', function (e) {
+        if (lightboxPointerId !== e.pointerId || lightboxSwipeStartX === null || lightboxSwipeStartY === null) return;
+        const dx = e.clientX - lightboxSwipeStartX;
+        const dy = e.clientY - lightboxSwipeStartY;
+        if (!lightboxDidDrag && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+          lightboxDidDrag = true;
+        }
+        if (!lightboxDidDrag) return;
+        lightboxDragDx = dx;
+        const mediaEl = getLightboxMediaTarget();
+        if (mediaEl) {
+          const clamped = Math.max(-180, Math.min(180, dx));
+          mediaEl.style.transform = 'translate3d(' + clamped.toFixed(1) + 'px, 0px, 0px)';
+          mediaEl.style.opacity = String(Math.max(0.45, 1 - Math.abs(clamped) / 360));
+        }
+      });
+      function finishLightboxPointer(e, allowTapNav) {
+        if (lightboxPointerId !== e.pointerId || lightboxSwipeStartX === null || lightboxSwipeStartY === null) return;
+        const dx = e.clientX - lightboxSwipeStartX;
+        const dy = e.clientY - lightboxSwipeStartY;
+        const wasDrag = lightboxDidDrag;
+        const clientX = e.clientX;
+        lightboxPointerId = null;
+        lightboxSwipeStartX = null;
+        lightboxSwipeStartY = null;
+        lightboxDragDx = 0;
+        lightboxDidDrag = false;
+        try {
+          if (photoLightbox.hasPointerCapture(e.pointerId)) {
+            photoLightbox.releasePointerCapture(e.pointerId);
+          }
+        } catch (_) {}
+
+        if (wasDrag && Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          stepPhotoLightbox(dx < 0 ? 1 : -1);
+          return;
+        }
+
+        resetLightboxDragTransform(true);
+
+        if (allowTapNav && !wasDrag && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+          const rect = photoLightbox.getBoundingClientRect();
+          const relX = clientX - rect.left;
+          if (relX < rect.width * 0.22) {
+            stepPhotoLightbox(-1);
+          } else if (relX > rect.width * 0.78) {
+            stepPhotoLightbox(1);
+          } else if (e.target === photoLightbox) {
+            closePhotoLightbox(e);
+          }
+        }
+      }
+      photoLightbox.addEventListener('pointerup', function (e) {
+        e.stopPropagation();
+        finishLightboxPointer(e, true);
+      });
+      photoLightbox.addEventListener('pointercancel', function (e) {
+        finishLightboxPointer(e, false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (photoLightbox.classList.contains('hidden')) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepPhotoLightbox(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepPhotoLightbox(1);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
           closePhotoLightbox(e);
         }
       });
@@ -1941,8 +2659,61 @@
 
       renderCalendarMonth(9);
 
-      // 5. Slide 4: Incoming Call & Call Stats (75% threshold + easeOutQuint)
+      // 4b. Slide 2 (Map): animated camera zoom + route draw + radar pulse pin
+      const mapLayout = document.getElementById('mapLayout');
+      const mapCard = document.getElementById('mapCard');
+      const mapInfoCard = document.getElementById('mapInfoCard');
+      const mapExpandedNote = document.getElementById('mapExpandedNote');
+      const mapNoteToggleBtn = document.getElementById('mapNoteToggleBtn');
+      const mapNoteToggleText = document.getElementById('mapNoteToggleText');
+      let mapAnimTimer = null;
+
+      if (mapNoteToggleBtn && mapLayout && mapNoteToggleText) {
+        mapNoteToggleBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = mapLayout.classList.toggle('is-expanded');
+          mapNoteToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (mapExpandedNote) {
+            mapExpandedNote.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+          }
+          mapNoteToggleText.textContent = isOpen ? 'Свернуть' : 'Читать далее';
+        });
+      }
+
+      function triggerMapAnimation() {
+        if (!mapCard || !mapInfoCard) return;
+        clearTimeout(mapAnimTimer);
+        if (mapLayout) {
+          mapLayout.classList.remove('is-expanded');
+        }
+        if (mapNoteToggleBtn && mapNoteToggleText) {
+          mapNoteToggleBtn.setAttribute('aria-expanded', 'false');
+          mapNoteToggleText.textContent = 'Читать далее';
+        }
+        if (mapExpandedNote) {
+          mapExpandedNote.setAttribute('aria-hidden', 'true');
+        }
+        mapCard.classList.remove('is-revealed');
+        mapInfoCard.classList.remove('is-revealed');
+
+        // Force reflow so replaying the animation restarts cleanly
+        void mapCard.offsetWidth;
+        mapAnimTimer = setTimeout(function () {
+          mapCard.classList.add('is-revealed');
+          mapInfoCard.classList.add('is-revealed');
+        }, 90);
+      }
+
+      function syncMapForSlide(slideIndex) {
+        if (slideIndex === 1) {
+          triggerMapAnimation();
+        }
+      }
+
+      // 5. Slide 5: Incoming Call & Call Stats (75% threshold + easeOutQuint)
       const incomingCallView = document.getElementById('incomingCallView');
+      const callHeroStage = document.getElementById('callHeroStage');
+      const heroStatMinutesEl = document.getElementById('heroStatMinutes');
       const callStatsView = document.getElementById('callStatsView');
       const callToast = document.getElementById('callToast');
       const remindMeBtn = document.getElementById('remindMeBtn');
@@ -1970,7 +2741,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           callToast.classList.remove('show');
-        }, 2800);
+        }, 1000);
       }
 
       remindMeBtn.addEventListener('click', function (e) {
@@ -1980,7 +2751,7 @@
 
       messageBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        showCallToast('Сообщение отправлено: жду тебя ❤️');
+        showCallToast('Ты самая лучшая');
       });
 
       function clearCallAnimations() {
@@ -1996,6 +2767,11 @@
         }
         callSteps.forEach(function (el) { el.classList.remove('visible'); });
         statMinutesEl.textContent = '0 мин';
+        if (heroStatMinutesEl) heroStatMinutesEl.textContent = '0 мин';
+        if (callHeroStage) {
+          callHeroStage.classList.add('hidden');
+          callHeroStage.classList.remove('is-active', 'is-docking');
+        }
       }
 
       function animateValueEaseOut(el, target, suffix, durationMs) {
@@ -2033,29 +2809,48 @@
         statsTimers.push(setTimeout(function () {
           incomingCallView.classList.add('hidden');
           incomingCallView.classList.remove('is-fading-out');
-          callStatsView.classList.remove('hidden');
-          callStatsView.classList.add('is-fading-out');
+
+          // Phase 1: centered hero counter "0 -> 2110 мин"
+          callStatsView.classList.add('hidden');
+          callHeroStage.classList.remove('hidden', 'is-docking');
+          heroStatMinutesEl.textContent = '0 мин';
 
           requestAnimationFrame(function () {
-            callStatsView.classList.remove('is-fading-out');
+            callHeroStage.classList.add('is-active');
+            animateValueEaseOut(heroStatMinutesEl, 2110, ' мин', 2600);
           });
 
+          // Phase 2: hold ~650ms after reaching 2110, then dock into emerald card and reveal stats
           statsTimers.push(setTimeout(function () {
-            callSteps[0].classList.add('visible');
-          }, 120));
+            callHeroStage.classList.remove('is-active');
+            callHeroStage.classList.add('is-docking');
 
-          statsTimers.push(setTimeout(function () {
-            callSteps[1].classList.add('visible');
-            animateValueEaseOut(statMinutesEl, 2110, ' мин', 3600);
-          }, 480));
+            statMinutesEl.textContent = '2110 мин';
+            callStatsView.classList.remove('hidden');
+            callStatsView.classList.add('is-fading-out');
 
-          statsTimers.push(setTimeout(function () {
-            callSteps[2].classList.add('visible');
-          }, 1650));
+            requestAnimationFrame(function () {
+              callStatsView.classList.remove('is-fading-out');
+              callSteps[1].classList.add('visible');
+            });
 
-          statsTimers.push(setTimeout(function () {
-            callSteps[3].classList.add('visible');
-          }, 2350));
+            statsTimers.push(setTimeout(function () {
+              callHeroStage.classList.add('hidden');
+              callHeroStage.classList.remove('is-docking');
+            }, 520));
+
+            statsTimers.push(setTimeout(function () {
+              callSteps[0].classList.add('visible');
+            }, 140));
+
+            statsTimers.push(setTimeout(function () {
+              callSteps[2].classList.add('visible');
+            }, 420));
+
+            statsTimers.push(setTimeout(function () {
+              callSteps[3].classList.add('visible');
+            }, 720));
+          }, 3250));
         }, 260));
       }
 
@@ -2169,15 +2964,244 @@
         syncAudioForSlide(currentSlide);
       });
 
-      // 6. 3D Flip Cards (Slide 5)
-      document.querySelectorAll('[data-flip]').forEach(function (card) {
-        card.addEventListener('click', function (e) {
-          e.stopPropagation();
-          card.classList.toggle('flipped');
-        });
-      });
+      // 6. Randomizer ("1 из ∞ причин почему я тебя люблю") with motion-blur roll (Slide 6)
+      const REASONS_LIST = [
+        'За твой милый голос',
+        'За то, что ты всегда рядом',
+        'За твои прекрасные глаза',
+        'За то, что ты всегда готова прийти на помощь',
+        'За то, что готова выслушать',
+        'За твою заботу',
+        'За твои нежные объятия',
+        'За твою очень вкусную еду',
+        'За то, что делаешь меня по настоящему счастливым',
+        'За твой самый сладкий запах',
+        'За твою красивую улыбку',
+        'За бессонные ночи вместе',
+        'За твои ласковые руки',
+        'За то, что запоминаешь даже мелкие детали',
+        'За то, что ценишь меня',
+        'За то, что принимаешь меня таким, какой я есть (но я стараюсь быть для тебя лучше)',
+        'За место, где я могу быть уверен, что мне рады',
+        'За готовность открыть окно, даже если тебе холодно',
+        'За прогулки даже в самую холодную погоду',
+        'За желание разделить со мной свободную минутку',
+        'За возможность обсуждать проблемы обходя ссоры',
+        'За твои милые тиктоки',
+        'За то, что просто мысль о тебе делает мой день лучше',
+        'За твои самые милые щечки',
+        'За наши звонки до утра без повода',
+        'За то, что готова отправить кружок, даже когда занята',
+        'За то, что ты это ты',
+        'За твои сотни фоток, которые я готов пересматривать вечно',
+        'За твои поцелуи',
+        'За то, что доверяешь',
+        'За то, как ты чешешь спинку',
+        'За то, как ты называешь меня милыми словами',
+        'За твои милые открытки',
+        'За твою игру на синтезаторе',
+        'За твои идейные вечера для нас',
+        'За то, что мотивируешь меня',
+        'За то, что с тобой лучше высыпаюсь',
+        'За место, куда хочется возвращаться снова и снова',
+        'За то, что ты выступаешь в роли Музы в моем творчестве',
+        'За то, что держишь даже когда уже пора вставать',
+        'За чувство спокойствия рядом с тобой',
+        'За твои старания',
+        'За то, что с тобой хочется лежать сутки подряд',
+        'За каждый твой воздушный поцелуй когда я выхожу за дверь',
+        'За твой массаж',
+        'За твои нежные губы',
+        'За то, как треплешь мне волосы',
+        'За милые стикеры перед тем как лечь спать',
+        'За то что любишь меня в ответ',
+        'За наше nnnnnnnn по утрам'
+      ];
 
-      // 7. Color of the Year (Slide 6)
+      const randomizerQuote = document.getElementById('randomizerQuote');
+      const randomizerSpinBtn = document.getElementById('randomizerSpinBtn');
+      const randomizerBtnLabel = randomizerSpinBtn ? randomizerSpinBtn.querySelector('span') : null;
+
+      function clearSpinTimers() {
+        spinTimers.forEach(function (id) { clearTimeout(id); });
+        spinTimers = [];
+      }
+
+      function clearIdleBlurTimers() {
+        if (idleBlurTimer !== null) {
+          clearTimeout(idleBlurTimer);
+          idleBlurTimer = null;
+        }
+        if (idleStepTimer !== null) {
+          clearTimeout(idleStepTimer);
+          idleStepTimer = null;
+        }
+      }
+
+      function pickRandomIndex(excludeIndex) {
+        if (REASONS_LIST.length <= 1) return 0;
+        let idx = Math.floor(Math.random() * REASONS_LIST.length);
+        if (idx === excludeIndex) {
+          idx = (idx + 1) % REASONS_LIST.length;
+        }
+        return idx;
+      }
+
+      function pickPreviewShuffleIndex(excludeIndex) {
+        return pickRandomIndex(excludeIndex);
+      }
+
+      function pickNextSessionReasonIndex() {
+        if (REASONS_LIST.length === 0) return -1;
+        if (REASONS_LIST.length === 1) return 0;
+
+        if (shownReasonIndices.size >= REASONS_LIST.length) {
+          shownReasonIndices.clear();
+        }
+
+        const candidates = [];
+        for (let i = 0; i < REASONS_LIST.length; i++) {
+          if (!shownReasonIndices.has(i) && i !== lastReasonIndex) {
+            candidates.push(i);
+          }
+        }
+
+        if (candidates.length === 0) {
+          shownReasonIndices.clear();
+          for (let i = 0; i < REASONS_LIST.length; i++) {
+            if (i !== lastReasonIndex) {
+              candidates.push(i);
+            }
+          }
+        }
+
+        const pool = candidates.length > 0 ? candidates : [0];
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function setQuoteWithBlur(text, blurPx, offsetY, opacityVal, instant) {
+        if (!randomizerQuote) return;
+        randomizerQuote.style.transition = instant
+          ? 'none'
+          : 'filter 0.14s ease-out, opacity 0.14s ease-out, transform 0.16s ease-out';
+        randomizerQuote.textContent = text;
+        randomizerQuote.style.filter = 'blur(' + blurPx + 'px)';
+        randomizerQuote.style.opacity = String(opacityVal);
+        randomizerQuote.style.transform = 'translate3d(0, ' + offsetY + 'px, 0)';
+      }
+
+      function tickIdleBlurLoop() {
+        if (hasSpunOnce || isSpinning || currentSlide !== 5 || !randomizerQuote) return;
+
+        idleBlurIndex = pickPreviewShuffleIndex(idleBlurIndex);
+        setQuoteWithBlur(REASONS_LIST[idleBlurIndex], 9, -12, 0.3, false);
+
+        idleStepTimer = setTimeout(function () {
+          if (hasSpunOnce || isSpinning || currentSlide !== 5 || !randomizerQuote) return;
+          setQuoteWithBlur(REASONS_LIST[idleBlurIndex], 7.5, 11, 0.38, true);
+
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              if (hasSpunOnce || isSpinning || currentSlide !== 5 || !randomizerQuote) return;
+              setQuoteWithBlur(REASONS_LIST[idleBlurIndex], 6.5, 0, 0.56, false);
+            });
+          });
+        }, 160);
+
+        idleBlurTimer = setTimeout(tickIdleBlurLoop, 420);
+      }
+
+      function startIdleBlurLoop() {
+        if (hasSpunOnce || isSpinning || currentSlide !== 5 || !randomizerQuote) return;
+        clearIdleBlurTimers();
+        if (randomizerBtnLabel) {
+          randomizerBtnLabel.textContent = 'Крутить';
+        }
+        setQuoteWithBlur(REASONS_LIST[idleBlurIndex], 6.5, 0, 0.56, true);
+        idleBlurTimer = setTimeout(tickIdleBlurLoop, 360);
+      }
+
+      function stopIdleBlurLoop() {
+        clearIdleBlurTimers();
+      }
+
+      function syncRandomizerForSlide(slideIndex) {
+        if (slideIndex === 5 && !hasSpunOnce) {
+          startIdleBlurLoop();
+        } else {
+          stopIdleBlurLoop();
+        }
+      }
+
+      if (randomizerSpinBtn && randomizerQuote) {
+        randomizerSpinBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (isSpinning) return;
+          isSpinning = true;
+          randomizerSpinBtn.disabled = true;
+          stopIdleBlurLoop();
+          clearSpinTimers();
+
+          const finalIndex = pickNextSessionReasonIndex();
+          const shuffleSteps = hasSpunOnce
+            ? [pickRandomIndex(finalIndex), pickRandomIndex(lastReasonIndex), finalIndex]
+            : [pickRandomIndex(idleBlurIndex), pickRandomIndex(finalIndex), finalIndex];
+
+          randomizerQuote.classList.remove('is-blurring-in');
+          randomizerQuote.classList.add('is-blurring-out');
+
+          let elapsed = hasSpunOnce ? 190 : 120;
+          shuffleSteps.forEach(function (idx, stepIdx) {
+            const isLast = stepIdx === shuffleSteps.length - 1;
+            const stepDelay = isLast ? 130 : 125;
+
+            spinTimers.push(setTimeout(function () {
+              randomizerQuote.classList.remove('is-blurring-out');
+              setQuoteWithBlur(
+                REASONS_LIST[idx],
+                isLast ? 8 : 6.5,
+                isLast ? 14 : 11,
+                isLast ? 0.25 : 0.45,
+                true
+              );
+
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  setQuoteWithBlur(
+                    REASONS_LIST[idx],
+                    isLast ? 0 : 4.5,
+                    isLast ? 0 : -8,
+                    isLast ? 1 : 0.65,
+                    false
+                  );
+                });
+              });
+
+              if (isLast) {
+                spinTimers.push(setTimeout(function () {
+                  randomizerQuote.style.transition = '';
+                  randomizerQuote.style.filter = '';
+                  randomizerQuote.style.opacity = '';
+                  randomizerQuote.style.transform = '';
+                  randomizerQuote.classList.remove('is-blurring-out', 'is-blurring-in');
+                  lastReasonIndex = finalIndex;
+                  shownReasonIndices.add(finalIndex);
+                  hasSpunOnce = true;
+                  if (randomizerBtnLabel) {
+                    randomizerBtnLabel.textContent = 'Крутить ещё';
+                  }
+                  randomizerSpinBtn.disabled = false;
+                  isSpinning = false;
+                }, 260));
+              }
+            }, elapsed));
+
+            elapsed += stepDelay;
+          });
+        });
+      }
+
+      // 7. Color of the Year (Slide 7)
       const colorVeilIdle = document.getElementById('colorVeilIdle');
       const colorVeilStepA = document.getElementById('colorVeilStepA');
       const colorVeilStepB = document.getElementById('colorVeilStepB');
@@ -2243,7 +3267,7 @@
         crossfadeNext();
       });
 
-      // 8. Finale Surprise & HiDPI Confetti (Slide 7)
+      // 8. Finale Surprise & HiDPI Confetti (Slide 8)
       const surpriseBtn = document.getElementById('surpriseBtn');
       const surpriseModal = document.getElementById('surpriseModal');
       const surpriseModalCard = document.getElementById('surpriseModalCard');
